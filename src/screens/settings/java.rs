@@ -140,7 +140,7 @@ pub fn view(app: &App, theme: &Theme) -> El {
     let mem_span = (MEM_MAX - MEM_MIN) as f32;
     let memory = col()
         .w(240.0)
-        .child(range(theme, "memory-range", 240.0, (draft.max_memory_mb.clamp(MEM_MIN, MEM_MAX) - MEM_MIN) as f32 / mem_span, 30, 15, false, move |app, fraction| {
+        .child(range(theme, "memory-range", &t("settings.maxMemory"), 240.0, (draft.max_memory_mb.clamp(MEM_MIN, MEM_MAX) - MEM_MIN) as f32 / mem_span, 30, 15, false, move |app, fraction| {
             let mb = MEM_MIN + ((fraction * mem_span) / 512.0).round() as u32 * 512;
             if mb != app.settings_page.draft.max_memory_mb {
                 edit(app, |draft| draft.max_memory_mb = mb);
@@ -172,7 +172,7 @@ pub fn view(app: &App, theme: &Theme) -> El {
         "concurrency",
         false,
         concurrency_label,
-        range(theme, "concurrency-range", 240.0, (n - 1) as f32 / 63.0, 63, 0, false, |app, fraction| {
+        range(theme, "concurrency-range", &t("settings.concurrentDownloads"), 240.0, (n - 1) as f32 / 63.0, 63, 0, false, |app, fraction| {
             let n = 1 + (fraction * 63.0).round() as u32;
             if n != app.settings_page.draft.max_concurrent_downloads {
                 edit(app, |draft| draft.max_concurrent_downloads = n);

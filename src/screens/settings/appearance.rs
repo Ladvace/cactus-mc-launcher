@@ -219,7 +219,7 @@ pub fn view(app: &App, theme: &Theme) -> El {
                 detail()
                     .key("bg-color")
                     .child(text(t("settings.textureOpacity")).font(theme.sans(13.0, 400.0)).color(theme.text_secondary))
-                    .child(range(theme, "texture-opacity", 360.0, (opacity - 0.1) / 0.9, 18, 0, false, |app, value| {
+                    .child(range(theme, "texture-opacity", &t("settings.textureOpacity"), 360.0, (opacity - 0.1) / 0.9, 18, 0, false, |app, value| {
                         let new_opacity = ((0.1 + value * 0.9) * 100.0).round() / 100.0;
                         edit(app, |draft| {
                             let (uri, color, _) = bg::parse_texture(&draft.background);

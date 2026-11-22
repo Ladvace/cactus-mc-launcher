@@ -79,9 +79,10 @@ pub fn instance_card(app: &App, inst: &Instance, w: f32, h: f32) -> El {
             .child(meta(&theme, inst, false));
     }
 
-    // The accent border the card takes under the pointer.
+    // The accent border the card takes under the pointer, laid exactly over its own 2 pt border
+    // (Rune draws borders inside the box and measures `absolute` from its outer edge).
     card = card.child(
-        el().key("ring").size(w, h).absolute(-2.0, -2.0).border(2.0, theme.accent).group_opacity(0.0, 1.0).a11y_hidden(),
+        el().key("ring").size(w, h).absolute(0.0, 0.0).border(2.0, theme.accent).group_opacity(0.0, 1.0).a11y_hidden(),
     );
     if inst.kind == InstanceKind::Server {
         card = card.child(

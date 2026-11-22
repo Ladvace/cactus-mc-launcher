@@ -236,7 +236,7 @@ fn hero(theme: &Theme) -> El {
             el().px(6.0).py(2.0).fill(theme.bg_card).border(1.0, theme.border)
                 .child(text(if cfg!(target_os = "macos") { "⌘K" } else { "Ctrl K" }).font(theme.pixel(10.5)).color(theme.text_secondary)),
         )
-        .child(el().key("ring").absolute(-2.0, -2.0).pin(Some(-2.0), Some(-2.0), Some(-2.0), Some(-2.0)).border(2.0, theme.accent).group_opacity(0.0, 1.0).a11y_hidden());
+        .child(el().key("ring").absolute(0.0, 0.0).pin(Some(0.0), Some(0.0), Some(0.0), Some(0.0)).border(2.0, theme.accent).group_opacity(0.0, 1.0).a11y_hidden());
 
     let import = Btn::new(tr("common.import"))
         .key("import")
@@ -339,7 +339,7 @@ fn arrange_hint(theme: &Theme) -> El {
         .on_press(grid::reset_layout)
         .child(ui::colored_icon(&icons::REFRESH, 12.0, theme.text_secondary).group_color(theme.danger))
         .child(text(tr("home.resetLayout")).font(theme.sans(12.0, 600.0)).color(theme.text_secondary).group_color(theme.danger))
-        .child(el().key("ring").absolute(-2.0, -2.0).pin(Some(-2.0), Some(-2.0), Some(-2.0), Some(-2.0)).border(2.0, theme.danger).group_opacity(0.0, 1.0).a11y_hidden());
+        .child(el().key("ring").absolute(0.0, 0.0).pin(Some(0.0), Some(0.0), Some(0.0), Some(0.0)).border(2.0, theme.danger).group_opacity(0.0, 1.0).a11y_hidden());
     row()
         .key("arrange-hint")
         .justify_between()

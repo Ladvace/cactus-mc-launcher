@@ -169,6 +169,7 @@ fn language_select(app: &App, theme: &Theme, layer: &mut Vec<El>) -> El {
     let opts: Vec<Opt> = LOCALES.iter().map(|(code, name)| Opt::new(*code, *name)).collect();
     Select {
         key: "onboarding-lang",
+        label: tr("settings.language"),
         options: &opts,
         value: crate::core::i18n::normalize(&app.settings.language),
         open: app.modals.onboarding.lang_open,

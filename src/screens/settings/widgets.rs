@@ -91,6 +91,11 @@ pub fn seg(theme: &Theme, key: &str, items: Vec<(String, bool, Rc<dyn Fn(&mut Ap
         if i > 0 {
             button = button.ml(-2.0);
         }
+        if on {
+            // `.seg-btn.on { z-index: 1 }`: the -2 pt overlap would put the next segment over
+            // the chosen one's right border.
+            button = button.paint_order(1);
+        }
         group = group.child(button);
     }
     group
@@ -120,6 +125,8 @@ pub fn chip(theme: &Theme, key: &str, name: impl Into<String>, on: bool, f: impl
 pub fn range(
     theme: &Theme,
     key: &str,
+    // What a screen reader calls it: the setting's name beside it.
+    label: &str,
     width: f32,
     value: f32,
     snap: u32,
@@ -146,6 +153,7 @@ pub fn range(
         .key(key.to_string())
         .size(width, 18.0)
         .role("slider")
+        .label(label.to_string())
         .range_value(f64::from(clamped), 0.0, 1.0)
         .child(track)
         .child(

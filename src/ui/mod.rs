@@ -302,7 +302,7 @@ pub fn switch(theme: &Theme, on: bool) -> El {
 
 /// `input[type=range]`: an accent fill on a sunken track, a square thumb. `value` 0..=1;
 /// `steps > 0` snaps and draws tick marks. `on_change` runs while dragging.
-pub fn slider(theme: &Theme, key: &str, width: f32, value: f32, steps: u32, on_change: impl Fn(&mut App, f32) + 'static) -> El {
+pub fn slider(theme: &Theme, key: &str, label: &str, width: f32, value: f32, steps: u32, on_change: impl Fn(&mut App, f32) + 'static) -> El {
     let clamped = value.clamp(0.0, 1.0);
     let thumb = 14.0;
     let travel = width - thumb;
@@ -326,6 +326,7 @@ pub fn slider(theme: &Theme, key: &str, width: f32, value: f32, steps: u32, on_c
     el().key(key.to_string())
         .size(width, 18.0)
         .role("slider")
+        .label(label.to_string())
         .range_value(f64::from(clamped), 0.0, 1.0)
         .focusable(true)
         .cursor(Cursor::Pointer)

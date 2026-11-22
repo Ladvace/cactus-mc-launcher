@@ -44,7 +44,11 @@ mod ui;
 #[path = "backend/worlds.rs"] mod worlds;
 
 fn main() {
-    rune::run(rune::AppSpec::<app::App> {
+    // The packaged app gets its icon from the bundle (macOS) or executable resource (Windows);
+    // `cargo run` launches a bare binary, which would otherwise show the generic one. Windows
+    // needs it before the first window; macOS sets it again in `app::setup`.
+    let _ = rune::set_app_icon(app::APP_ICON);
+    rune::App::new(rune::AppSpec::<app::App> {
         min_size: Some((900.0, 600.0)),
         fonts: &[core::assets::INTER_REGULAR, core::assets::INTER_MEDIUM, core::assets::INTER_SEMIBOLD, core::assets::PIXELIFY],
         families: (theme::SANS_FAMILY, "ui-monospace"),
@@ -53,7 +57,11 @@ fn main() {
         on_key: Some(app::on_key),
         scenes: SCENES,
         ..rune::AppSpec::new("Cactus Launcher", (1180.0, 760.0), app::init, app::view)
-    });
+    })
+    // Tab reaches buttons, switches and sliders too, not only text fields and lists (what macOS
+    // gives with its Keyboard navigation setting off, the default).
+    .tab_visits_controls(true)
+    .run();
 }
 
 /// `--scene <name>` for headless snapshots: one per route and per major overlay.

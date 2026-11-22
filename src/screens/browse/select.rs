@@ -62,7 +62,7 @@ pub fn select(
     opts: Vec<Opt>,
     current: &str,
     searchable: bool,
-    aria: Option<String>,
+    aria: String,
     on_choose: impl Fn(&mut App, String) + 'static,
 ) -> El {
     let theme = app.theme();
@@ -90,11 +90,8 @@ pub fn select(
                 .truncate(),
         )
         .child(ui::colored_icon(if open { &icons::CHEVRON_UP } else { &icons::CHEVRON_DOWN }, 12.0, theme.text_muted));
-    if let Some(aria_label) = aria {
-        trigger = trigger.label(aria_label);
-    } else if let Some(current_label) = &label {
-        trigger = trigger.label(current_label.clone());
-    }
+    // Named for what it picks; the chosen option is its value.
+    trigger = trigger.label(aria).a11y_value(label.clone().unwrap_or_default());
     if !open {
         return trigger;
     }

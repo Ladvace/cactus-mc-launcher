@@ -240,7 +240,7 @@ fn name_field(theme: &Theme, form: &State) -> El {
         .child(
             row()
                 .gap(8.0)
-                .child(widgets::field(theme, &form.name, tr("create.namePlaceholder"), |app| &mut app.modals.create.name, Some(create)).grow(1.0))
+                .child(widgets::field(theme, &form.name, tr("create.name"), tr("create.namePlaceholder"), |app| &mut app.modals.create.name, Some(create)).grow(1.0))
                 .child(widgets::boxed(theme, dice, false)),
         )
 }
@@ -293,6 +293,7 @@ fn loader_field(theme: &Theme, form: &State, layer: &mut Vec<El>) -> El {
             loader_version.child(
                 Select {
                     key: "ci-loader-version",
+                    label: tr("create.loaderVersion"),
                     options: &opts,
                     value: &form.loader_version,
                     open: form.dropdown == Dropdown::LoaderVersion,
@@ -359,6 +360,7 @@ fn version_field(theme: &Theme, form: &State, layer: &mut Vec<El>) -> El {
     field = field.child(
         Select {
             key: "ci-version",
+            label: tr("create.minecraftVersion"),
             options: &opts,
             value: &form.version,
             open: form.dropdown == Dropdown::Version,

@@ -369,7 +369,7 @@ fn toolbar(app: &App, layer: &mut Vec<El>) -> El {
         })
         .collect();
     let source_id = SOURCES.iter().find(|entry| entry.0 == browse.source).map_or("modrinth", |entry| entry.1);
-    let source_sel = select(app, layer, "source", 160.0, source_opts, source_id, false, Some(tr("browse.contentSource")), |app, value| {
+    let source_sel = select(app, layer, "source", 160.0, source_opts, source_id, false, tr("browse.contentSource"), |app, value| {
         app.browse.source = Source::from_id(&value);
         search(app);
     });
@@ -393,7 +393,7 @@ fn toolbar(app: &App, layer: &mut Vec<El>) -> El {
 
     let mut versions = vec![Opt::new("", tr("browse.anyVersion"))];
     versions.extend(browse.game_versions.iter().map(|version| Opt::new(version.clone(), version.clone())));
-    let version_sel = select(app, layer, "version", 160.0, versions, &browse.game_version, true, None, |app, value| {
+    let version_sel = select(app, layer, "version", 160.0, versions, &browse.game_version, true, tr("create.minecraftVersion"), |app, value| {
         app.browse.game_version = value;
         search(app);
     });
@@ -401,13 +401,13 @@ fn toolbar(app: &App, layer: &mut Vec<El>) -> El {
     let mut bar = row().key("toolbar").gap(10.0).mb(22.0).items_stretch().child(source_sel).child(search_box).child(version_sel);
     if show_loader(browse) {
         let loader_opts = LOADERS.iter().map(|loader| Opt::new(*loader, if loader.is_empty() { tr("browse.anyLoader") } else { loader.to_string() })).collect();
-        bar = bar.child(select(app, layer, "loader", 160.0, loader_opts, &browse.loader, false, None, |app, value| {
+        bar = bar.child(select(app, layer, "loader", 160.0, loader_opts, &browse.loader, false, tr("create.modLoader"), |app, value| {
             app.browse.loader = value;
             search(app);
         }));
     }
     let sorts = SORTS.iter().map(|(value, key)| Opt::new(*value, tr(key))).collect();
-    bar = bar.child(select(app, layer, "sort", 160.0, sorts, browse.sort, false, None, |app, value| {
+    bar = bar.child(select(app, layer, "sort", 160.0, sorts, browse.sort, false, tr("browse.sortBy"), |app, value| {
         app.browse.sort = SORTS.iter().find(|entry| entry.0 == value).map_or("relevance", |entry| entry.0);
         search(app);
     }));

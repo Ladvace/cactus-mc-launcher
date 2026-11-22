@@ -48,8 +48,10 @@ pub fn chip_icon(theme: &Theme, icon: &'static Icon, size: f32, on: bool) -> El 
 }
 
 /// `.input` bound to `edit`, with Enter running `submit`.
-pub fn field(theme: &Theme, edit: &TextEdit, placeholder: impl Into<String>, access: Access, submit: Option<fn(&mut App)>) -> El {
+/// `label` names it for screen readers (the visible field label; a placeholder isn't a name).
+pub fn field(theme: &Theme, edit: &TextEdit, label: impl Into<String>, placeholder: impl Into<String>, access: Access, submit: Option<fn(&mut App)>) -> El {
     let mut input = rune::text_input(edit, theme.sans(13.0, 400.0))
+        .label(label.into())
         .single_line()
         .placeholder(placeholder.into(), theme.text_muted)
         .color(theme.text)
@@ -174,6 +176,8 @@ impl Opt {
 /// wide). With `search`, the list filters on a search field, followed by `header`.
 pub struct Select<'a> {
     pub key: &'a str,
+    /// What it picks ("Minecraft version"), for screen readers; the chosen option is its value.
+    pub label: String,
     pub options: &'a [Opt],
     pub value: &'a str,
     pub open: bool,
@@ -193,6 +197,8 @@ impl Select<'_> {
         let face = row()
             .key(anchor.clone())
             .role("combobox")
+            .label(self.label)
+            .a11y_value(label.clone().unwrap_or_default())
             .expanded(self.open)
             .focusable(true)
             .cursor(Cursor::Pointer)

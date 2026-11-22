@@ -135,7 +135,7 @@ pub fn sound(app: &App, theme: &Theme) -> El {
             "sound-volume",
             false,
             label(theme, t("settings.soundVolume"), Some(format!("{}%", draft.sound_volume))),
-            range(theme, "volume-range", 240.0, draft.sound_volume as f32 / 100.0, 20, 0, !draft.ui_sounds, |app, fraction| {
+            range(theme, "volume-range", &t("settings.soundVolume"), 240.0, draft.sound_volume as f32 / 100.0, 20, 0, !draft.ui_sounds, |app, fraction| {
                 let volume = (fraction * 100.0).round() as u32;
                 if volume != app.settings_page.draft.sound_volume {
                     save_one(app, move |settings| settings.sound_volume = volume);
@@ -203,7 +203,7 @@ pub fn accessibility(app: &App, theme: &Theme) -> El {
     let span = (SCALE_MAX - SCALE_MIN) as f32;
     let scale = rune::col()
         .w(240.0)
-        .child(range(theme, "scale-range", 240.0, (draft.ui_scale.clamp(SCALE_MIN, SCALE_MAX) - SCALE_MIN) as f32 / span, 12, 0, false, move |app, fraction| {
+        .child(range(theme, "scale-range", &t("settings.uiScale"), 240.0, (draft.ui_scale.clamp(SCALE_MIN, SCALE_MAX) - SCALE_MIN) as f32 / span, 12, 0, false, move |app, fraction| {
             let scale = SCALE_MIN + (fraction * span).round() as u32;
             if scale != app.settings_page.draft.ui_scale {
                 edit(app, |draft| draft.ui_scale = scale);

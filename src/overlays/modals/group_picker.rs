@@ -68,7 +68,7 @@ pub fn view(app: &App, layer: &mut Vec<El>) {
                 .key("new")
                 .gap(8.0)
                 .child(
-                    widgets::field(&theme, &picker.new_group, tr("group.newGroupPlaceholder"), |app| &mut app.modals.group.new_group, Some(create_and_assign))
+                    widgets::field(&theme, &picker.new_group, tr("group.newGroupPlaceholder"), tr("group.newGroupPlaceholder"), |app| &mut app.modals.group.new_group, Some(create_and_assign))
                         .grow(1.0),
                 )
                 .child(Btn::new(tr("common.create")).primary().key("create-group").disabled(picker.new_group.text.trim().is_empty()).on_press(create_and_assign).build(&theme)),

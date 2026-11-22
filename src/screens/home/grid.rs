@@ -478,7 +478,7 @@ fn folder_tile(app: &App, theme: &Theme, name: &str, instances: &[&Instance], w:
                     .child(count),
             );
     }
-    tile.child(el().key("ring").size(width_px, height_px).absolute(-2.0, -2.0).border(2.0, theme.accent).group_opacity(0.0, 1.0).a11y_hidden())
+    tile.child(el().key("ring").size(width_px, height_px).absolute(0.0, 0.0).border(2.0, theme.accent).group_opacity(0.0, 1.0).a11y_hidden())
 }
 
 fn handles(theme: &Theme, id: &str, w: f32, h: f32, max_cols: u32) -> Vec<El> {

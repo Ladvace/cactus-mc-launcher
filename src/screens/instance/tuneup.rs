@@ -273,7 +273,7 @@ fn plan_view(theme: &Theme, tuneup: &State, plan: &TuneupPlan) -> El {
     let ram_cap = plan.specs.total_ram_mb.max(2048) as u32;
     let steps = ((ram_cap - 1024) / 512).max(1);
     let fraction = (tuneup.max_mem.clamp(1024, ram_cap) - 1024) as f32 / (ram_cap - 1024).max(1) as f32;
-    let slider = ui::slider(theme, "tuneup-heap", 280.0, fraction, steps, move |app, value| {
+    let slider = ui::slider(theme, "tuneup-heap", &t_("tuneup.setMemory"), 280.0, fraction, steps, move |app, value| {
         let tuneup = &mut app.instance_page.tuneup;
         if tuneup.apply_memory {
             tuneup.max_mem = 1024 + (value * steps as f32).round() as u32 * 512;

@@ -191,15 +191,15 @@ fn feature(app: &App, theme: &Theme, item: &NewsItem, w: f32, h: f32) -> El {
         .role("button")
         .label(item.title.clone());
     card = match (&img, item.image.is_some()) {
-        (Some(img), _) => card.child(el().size(w - 4.0, h - 4.0).absolute(0.0, 0.0).pixels_fit(img.pixels(), SurfaceFit::Fill)),
+        (Some(img), _) => card.child(el().size(w - 4.0, h - 4.0).absolute(2.0, 2.0).pixels_fit(img.pixels(), SurfaceFit::Fill)),
         (None, false) => card.linear_gradient(135_f32.to_radians(), [(0.0, theme.bg_card), (1.0, theme.bg_app)]),
         (None, true) => card,
     };
     let mut scrim = col()
         .key("scrim")
         .w(w - 4.0)
-        .absolute(0.0, 0.0)
-        .pin(Some(0.0), None, Some(0.0), Some(0.0))
+        .absolute(2.0, 2.0)
+        .pin(Some(2.0), None, Some(2.0), Some(2.0))
         .gap(7.0)
         .pt(16.0)
         .px(18.0)
@@ -227,7 +227,7 @@ fn feature(app: &App, theme: &Theme, item: &NewsItem, w: f32, h: f32) -> El {
         let item = item.clone();
         card = card
             .hover_group()
-            .child(el().size(w, h).absolute(-2.0, -2.0).border(2.0, theme.accent).group_opacity(0.0, 1.0).a11y_hidden())
+            .child(el().size(w, h).absolute(0.0, 0.0).border(2.0, theme.accent).group_opacity(0.0, 1.0).a11y_hidden())
             .focusable(true)
             .cursor(Cursor::Pointer)
             .on_press_tx(move |_: &mut App, tx: &mut Tx| open_link(tx, &item));
@@ -268,7 +268,7 @@ fn mini(app: &App, theme: &Theme, item: &NewsItem, w: f32, h: f32) -> El {
         let item = item.clone();
         card = card
             .hover_group()
-            .child(el().size(w, h).absolute(-2.0, -2.0).border(2.0, theme.accent).group_opacity(0.0, 1.0).a11y_hidden())
+            .child(el().size(w, h).absolute(0.0, 0.0).border(2.0, theme.accent).group_opacity(0.0, 1.0).a11y_hidden())
             .focusable(true)
             .cursor(Cursor::Pointer)
             .on_press_tx(move |_: &mut App, tx: &mut Tx| open_link(tx, &item));

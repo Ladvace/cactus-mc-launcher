@@ -302,7 +302,12 @@ pub fn init() -> App {
     app
 }
 
+/// The app icon, for builds without a bundle to take it from (see `main`).
+pub const APP_ICON: &[u8] = include_bytes!("../assets/icons/icon.png");
+
 pub fn setup(app: &mut App, waker: Waker) {
+    // Again now the app is up: set before `run`, a bare binary's Dock tile kept the generic icon.
+    let _ = rune::set_app_icon(APP_ICON);
     app.fx.set_waker(waker.clone());
     app.images.init(rune::ImageCache::new(waker));
 }
@@ -322,7 +327,23 @@ pub fn poll(app: &mut App, now: f64, tx: &mut Tx) -> bool {
 }
 
 pub fn on_key(app: &mut App, key: &KeyEvent, tx: &mut Tx) -> bool {
-    overlays::on_key(app, key, tx)
+    if overlays::on_key(app, key, tx) {
+        return true;
+    }
+    press_focused_on_return(key, tx)
+}
+
+/// Return presses the focused button, switch or row, as a click would. Rune follows AppKit,
+/// where Space presses the focused control and Return is the default button's, so a Return
+/// no default button took reaches here with the control still focused: send it a Space.
+fn press_focused_on_return(key: &KeyEvent, tx: &mut Tx) -> bool {
+    let mods = key.mods;
+    let plain = !(mods.shift || mods.cmd || mods.alt || mods.ctrl || mods.logo);
+    if key.key != rune::Key::Enter || !plain || tx.focused().is_none() {
+        return false;
+    }
+    tx.send_key(KeyEvent::from(rune::Key::Text(" ".into())));
+    true
 }
 
 pub fn view(app: &App, cx: &mut Cx<App>) -> El {

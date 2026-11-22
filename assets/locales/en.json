@@ -249,6 +249,7 @@
  "browse.sortNewest": "Newest",
  "browse.sortUpdated": "Updated",
  "browse.contentSource": "Content source",
+ "browse.sortBy": "Sort by",
  "browse.contentSourceFallback": "the content source",
  "browse.unavailableSuffix": " (unavailable)",
  "browse.searchPlaceholder": "Search…",
