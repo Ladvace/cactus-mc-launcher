@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { api } from "$lib/api";
-  import Select from "$lib/components/Select.svelte";
-  import { toast } from "$lib/stores/toast.svelte";
-  import { t, type MessageKey } from "$lib/i18n";
+  import { api } from "#lib/api";
+  import Select from "#lib/components/Select.svelte";
+  import { toast } from "#lib/stores/toast.svelte";
+  import { t, type MessageKey } from "#lib/i18n";
 
   let { id, running = false }: { id: string; running?: boolean } = $props();
 
@@ -136,13 +136,14 @@
       {#each FIELDS as field (field.key)}
         <div class="field" class:wide={field.type === "text"}>
           {#if field.type === "bool"}
-            <label class="toggle">
+            <label class="toggle switch">
               <input
                 type="checkbox"
                 checked={values[field.key] === "true"}
                 onchange={(event) =>
                   (values[field.key] = (event.currentTarget as HTMLInputElement).checked ? "true" : "false")}
               />
+              <span class="track" data-puzzle><span class="thumb"></span></span>
               <span>{t(field.label)}</span>
             </label>
           {:else}

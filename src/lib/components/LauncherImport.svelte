@@ -1,11 +1,11 @@
 <script lang="ts">
   import Modal from "./Modal.svelte";
   import Icon from "./Icon.svelte";
-  import { api } from "$lib/api";
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import { toast } from "$lib/stores/toast.svelte";
-  import { t } from "$lib/i18n";
-  import type { DetectedLauncher, ExternalInstance } from "$lib/types";
+  import { api } from "#lib/api";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import { toast } from "#lib/stores/toast.svelte";
+  import { t } from "#lib/i18n";
+  import type { DetectedLauncher, ExternalInstance } from "#lib/types";
 
   interface Props {
     open: boolean;
@@ -105,8 +105,9 @@
     </div>
 
     {#if selected.canDelete}
-      <label class="toggle">
+      <label class="toggle switch">
         <input type="checkbox" bind:checked={deleteSource} />
+        <span class="track" data-puzzle><span class="thumb"></span></span>
         <span>{t("launcherImport.deleteAfter")}</span>
       </label>
     {:else}

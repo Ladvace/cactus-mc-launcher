@@ -1,9 +1,9 @@
 <script lang="ts">
   import Icon from "./Icon.svelte";
-  import { api } from "$lib/api";
-  import { toast } from "$lib/stores/toast.svelte";
-  import { t } from "$lib/i18n";
-  import type { OpEntry, PlayerEntry } from "$lib/types";
+  import { api } from "#lib/api";
+  import { toast } from "#lib/stores/toast.svelte";
+  import { t } from "#lib/i18n";
+  import type { OpEntry, PlayerEntry } from "#lib/types";
 
   let { id, running = false }: { id: string; running?: boolean } = $props();
 
@@ -75,7 +75,7 @@
     {/if}
   </p>
 
-  <section class="list-block">
+  <section data-puzzle="container" class="list-block">
     <div class="block-head">
       <h3>{t("server.operators")}</h3>
       <span class="muted">{ops.length}</span>
@@ -108,7 +108,7 @@
     {/if}
   </section>
 
-  <section class="list-block">
+  <section data-puzzle="container" class="list-block">
     <div class="block-head">
       <h3>{t("server.whitelist")}</h3>
       <span class="muted">{whitelist.length}</span>

@@ -39,13 +39,16 @@ pub fn run() {
     // ngrok (aws-lc-rs) and reqwest (ring) both pull in rustls 0.23, so no
     // single crypto provider is chosen automatically. Pick one explicitly before
     // any TLS is used, otherwise rustls panics on the first connection.
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
 
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
+        .register_uri_scheme_protocol(instance::icon::SCHEME, |ctx, request| {
+            instance::icon::serve(ctx.app_handle(), request.uri().path())
+        })
         .manage(InstanceStore::default())
         .manage(SettingsStore::default())
         .manage(LaunchState::default())

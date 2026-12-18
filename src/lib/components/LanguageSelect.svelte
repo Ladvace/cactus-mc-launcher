@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { LOCALES, type LocaleCode } from "$lib/i18n";
-  import { settingsStore } from "$lib/stores/settings.svelte";
+  import { LOCALES, type LocaleCode } from "#lib/i18n";
+  import { settingsStore } from "#lib/stores/settings.svelte";
   import Flag from "./Flag.svelte";
   import Icon from "./Icon.svelte";
 
-  let { direction = "down" }: { direction?: "down" | "up" } = $props();
+  let { direction = "down", width }: { direction?: "down" | "up"; width?: string } = $props();
 
   let open = $state(false);
   let root = $state<HTMLElement>();
@@ -54,8 +54,9 @@
   }}
 />
 
-<div class="lang" class:up={direction === "up"} bind:this={root}>
+<div class="lang" class:up={direction === "up"} bind:this={root} style:width>
   <button
+    data-puzzle
     type="button"
     class="trigger"
     aria-haspopup="listbox"
@@ -96,7 +97,26 @@
     display: inline-block;
     min-width: 172px;
   }
-  .trigger,
+  .trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 12px;
+    background: transparent;
+    border: 0;
+    min-height: 36px;
+    box-sizing: border-box;
+    --pz-fill: var(--bg-input);
+    --pz-edge: var(--border);
+    --pz-edge-w: 2px;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    line-height: 18px;
+    text-align: left;
+    cursor: pointer;
+  }
   .opt {
     display: flex;
     align-items: center;
@@ -115,7 +135,7 @@
   }
   .trigger:hover,
   .trigger:focus-visible {
-    border-color: var(--accent);
+    --pz-edge: var(--accent);
     outline: none;
   }
   .name {

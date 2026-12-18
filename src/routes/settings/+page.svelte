@@ -1,25 +1,25 @@
 <script lang="ts">
   import { untrack } from "svelte";
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { t, type MessageKey } from "$lib/i18n";
-  import LanguageSelect from "$lib/components/LanguageSelect.svelte";
-  import Select from "$lib/components/Select.svelte";
-  import { sliderFill } from "$lib/slider";
-  import { formatDate } from "$lib/time";
-  import { formatBytes } from "$lib/format";
-  import { api } from "$lib/api";
+  import { settingsStore } from "#lib/stores/settings.svelte";
+  import { t, type MessageKey } from "#lib/i18n";
+  import LanguageSelect from "#lib/components/LanguageSelect.svelte";
+  import Select from "#lib/components/Select.svelte";
+  import { sliderFill } from "#lib/slider";
+  import { formatDate } from "#lib/time";
+  import { formatBytes } from "#lib/format";
+  import { api } from "#lib/api";
   import { listen } from "@tauri-apps/api/event";
   import { getVersion } from "@tauri-apps/api/app";
   import { openUrl, revealItemInDir } from "@tauri-apps/plugin-opener";
-  import Icon from "$lib/components/Icon.svelte";
-  import ProgressBar from "$lib/components/ProgressBar.svelte";
-  import Modal from "$lib/components/Modal.svelte";
-  import { ui } from "$lib/stores/ui.svelte";
-  import { updater } from "$lib/stores/updater.svelte";
-  import { toast } from "$lib/stores/toast.svelte";
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import { launchStore } from "$lib/stores/launch.svelte";
-  import { toPct } from "$lib/stores/install.svelte";
+  import Icon from "#lib/components/Icon.svelte";
+  import ProgressBar from "#lib/components/ProgressBar.svelte";
+  import Modal from "#lib/components/Modal.svelte";
+  import { ui } from "#lib/stores/ui.svelte";
+  import { updater } from "#lib/stores/updater.svelte";
+  import { toast } from "#lib/stores/toast.svelte";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import { launchStore } from "#lib/stores/launch.svelte";
+  import { toPct } from "#lib/stores/install.svelte";
   import {
     backgroundCss,
     animClass,
@@ -29,14 +29,14 @@
     parseTexture,
     PATTERNS,
     DEFAULT_COLOR,
-  } from "$lib/background";
-  import { fileToBackgroundDataUri } from "$lib/image";
-  import { pickFolder } from "$lib/dialog";
-  import { THEME_PRESETS, DECOR_THEMES, ACCENT_PRESETS } from "$lib/themes";
-  import { LINKS } from "$lib/links";
-  import { playClick } from "$lib/sound";
-  import { MOD_LOADERS } from "$lib/types";
-  import type { CacheStats, DockPosition, Settings, ServiceStatus } from "$lib/types";
+  } from "#lib/background";
+  import { fileToBackgroundDataUri } from "#lib/image";
+  import { pickFolder } from "#lib/dialog";
+  import { THEME_PRESETS, DECOR_THEMES, ACCENT_PRESETS } from "#lib/themes";
+  import { LINKS } from "#lib/links";
+  import { playClick } from "#lib/sound";
+  import { MOD_LOADERS } from "#lib/types";
+  import type { CacheStats, DockPosition, Settings, ServiceStatus } from "#lib/types";
 
   const DOCK_POSITIONS: { value: DockPosition; labelKey: MessageKey }[] = [
     { value: "bottom", labelKey: "settings.dockBottom" },
@@ -452,7 +452,7 @@
     </div>
   </header>
 
-  <section class="card-block">
+  <section data-puzzle="container" class="card-block">
     <h3>{t("settings.account")}</h3>
     <div class="setting">
       <div class="label">
@@ -468,14 +468,14 @@
     </div>
   </section>
 
-  <section class="card-block">
+  <section data-puzzle="container" class="card-block">
     <h3>{t("settings.general")}</h3>
     <div class="setting">
       <div class="label">
         <span>{t("settings.language")}</span>
         <small>{t("settings.languageDesc")}</small>
       </div>
-      <LanguageSelect />
+      <LanguageSelect width="220px" />
     </div>
 
     <div class="setting">
@@ -517,12 +517,12 @@
           bind:checked={draft.openInstanceOnInstall}
           onchange={() => saveOne("openInstanceOnInstall", draft.openInstanceOnInstall)}
         />
-        <span class="track"><span class="thumb"></span></span>
+        <span class="track" data-puzzle><span class="thumb"></span></span>
       </label>
     </div>
   </section>
 
-  <section class="card-block">
+  <section data-puzzle="container" class="card-block">
     <h3>{t("settings.sound")}</h3>
     <div class="setting">
       <div class="label">
@@ -535,7 +535,7 @@
           bind:checked={draft.uiSounds}
           onchange={() => draft.uiSounds && playClick()}
         />
-        <span class="track"><span class="thumb"></span></span>
+        <span class="track" data-puzzle><span class="thumb"></span></span>
       </label>
     </div>
 
@@ -561,7 +561,7 @@
     </div>
   </section>
 
-  <section class="card-block">
+  <section data-puzzle="container" class="card-block">
     <h3>{t("settings.homeNews")}</h3>
     <div class="setting">
       <div class="label">
@@ -574,7 +574,7 @@
           bind:checked={draft.showNews}
           onchange={() => settingsStore.save({ ...settingsStore.settings, showNews: draft.showNews })}
         />
-        <span class="track"><span class="thumb"></span></span>
+        <span class="track" data-puzzle><span class="thumb"></span></span>
       </label>
     </div>
 
@@ -590,13 +590,13 @@
             bind:checked={draft.newsSingle}
             onchange={() => settingsStore.save({ ...settingsStore.settings, newsSingle: draft.newsSingle })}
           />
-          <span class="track"><span class="thumb"></span></span>
+          <span class="track" data-puzzle><span class="thumb"></span></span>
         </label>
       </div>
     {/if}
   </section>
 
-  <section class="card-block">
+  <section data-puzzle="container" class="card-block">
     <h3>{t("settings.dock")}</h3>
     <div class="setting">
       <div class="label">
@@ -607,6 +607,7 @@
         {#each DOCK_POSITIONS as position}
           <button
             class="seg-btn"
+            data-puzzle
             class:on={draft.dockPosition === position.value}
             onclick={() => (draft.dockPosition = position.value)}
           >
@@ -623,12 +624,12 @@
       </div>
       <label class="switch">
         <input type="checkbox" bind:checked={draft.dockMagnify} />
-        <span class="track"><span class="thumb"></span></span>
+        <span class="track" data-puzzle><span class="thumb"></span></span>
       </label>
     </div>
   </section>
 
-  <section class="card-block">
+  <section data-puzzle="container" class="card-block">
     <h3>{t("settings.accessibility")}</h3>
 
     <div class="setting">
@@ -666,13 +667,13 @@
             bind:checked={draft[tog.key]}
             onchange={() => saveOne(tog.key, draft[tog.key])}
           />
-          <span class="track"><span class="thumb"></span></span>
+          <span class="track" data-puzzle><span class="thumb"></span></span>
         </label>
       </div>
     {/each}
   </section>
 
-  <section class="card-block">
+  <section data-puzzle="container" class="card-block">
     <h3>{t("settings.appearance")}</h3>
 
     <div class="setting">
@@ -704,6 +705,7 @@
     <div class="seg theme-tabs">
       <button
         class="seg-btn"
+            data-puzzle
         class:on={themeTab === "static"}
         onclick={() => (themeTab = "static")}
       >
@@ -711,6 +713,7 @@
       </button>
       <button
         class="seg-btn"
+            data-puzzle
         class:on={themeTab === "animated"}
         onclick={() => (themeTab = "animated")}
       >
@@ -757,28 +760,28 @@
     </div>
 
     <div class="bg-kinds">
-      <button
+      <button data-puzzle
         class="chip"
         class:on={kind === "default"}
         onclick={() => (draft.background = "")}
       >
         {t("settings.bgDefault")}
       </button>
-      <button
+      <button data-puzzle
         class="chip"
         class:on={kind === "color"}
         onclick={() => setColor(colorValue)}
       >
         {t("settings.bgSolidColor")}
       </button>
-      <button
+      <button data-puzzle
         class="chip"
         class:on={kind === "pattern"}
         onclick={() => setPattern(activePattern || "dots")}
       >
         {t("settings.bgPattern")}
       </button>
-      <button
+      <button data-puzzle
         class="chip"
         class:on={kind === "image"}
         onclick={pickBgSticker}
@@ -869,7 +872,7 @@
     </div>
   </section>
 
-  <section class="card-block">
+  <section data-puzzle="container" class="card-block">
     <h3>{t("settings.javaMemory")}</h3>
     <div class="setting">
       <div class="label">
@@ -915,7 +918,7 @@
             checked={javaManaged(major)}
             onchange={(event) => toggleJavaManaged(major, event.currentTarget.checked)}
           />
-          <span class="track"><span class="thumb"></span></span>
+          <span class="track" data-puzzle><span class="thumb"></span></span>
         </label>
       </div>
       <input
@@ -981,7 +984,7 @@
     </div>
   </section>
 
-  <section class="card-block">
+  <section data-puzzle="container" class="card-block">
     <h3>{t("settings.gameWindow")}</h3>
     <div class="setting">
       <div class="label"><span>{t("settings.defaultResolution")}</span></div>
@@ -1010,12 +1013,12 @@
           bind:checked={draft.menuBranding}
           onchange={() => saveOne("menuBranding", draft.menuBranding)}
         />
-        <span class="track"><span class="thumb"></span></span>
+        <span class="track" data-puzzle><span class="thumb"></span></span>
       </label>
     </div>
   </section>
 
-  <section class="card-block">
+  <section data-puzzle="container" class="card-block">
     <h3>{t("settings.servers")}</h3>
     <div class="setting">
       <div class="label">
@@ -1040,7 +1043,7 @@
     </div>
   </section>
 
-  <section class="card-block">
+  <section data-puzzle="container" class="card-block">
     <h3>{t("settings.storage")}</h3>
     <div class="setting">
       <div class="label">
@@ -1123,7 +1126,7 @@
     </div>
   </section>
 
-  <section class="card-block">
+  <section data-puzzle="container" class="card-block">
     <div class="status-head">
       <h3>{t("settings.serviceStatus")}</h3>
       <button class="btn ghost sm" onclick={checkServices} disabled={servicesChecking}>
@@ -1162,7 +1165,7 @@
     </ul>
   </section>
 
-  <section class="card-block">
+  <section data-puzzle="container" class="card-block">
     <h3>{t("settings.about")}</h3>
     <p class="about-app">{t("settings.aboutTagline")}</p>
     <div class="setting">
@@ -1275,7 +1278,7 @@
     box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.04),
       inset -2px -2px 0 rgba(0, 0, 0, 0.28);
     padding: 18px 20px;
-    margin-bottom: 18px;
+    margin-bottom: 8px;
   }
   .card-block h3 {
     font-size: 14px;
@@ -1302,44 +1305,6 @@
     color: var(--text-muted);
     max-width: 420px;
     line-height: 1.4;
-  }
-  .switch {
-    flex-shrink: 0;
-    cursor: pointer;
-  }
-  .switch input {
-    position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
-  }
-  .switch .track {
-    display: inline-flex;
-    align-items: center;
-    width: 44px;
-    height: 24px;
-    padding: 2px;
-    background: var(--bg-input);
-    border: 2px solid var(--border);
-    transition: background 0.12s, border-color 0.12s;
-  }
-  .switch .thumb {
-    width: 16px;
-    height: 16px;
-    background: var(--text-muted);
-    transition: transform 0.14s ease, background 0.12s;
-  }
-  .switch input:checked + .track {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-  }
-  .switch input:checked + .track .thumb {
-    transform: translateX(20px);
-    background: var(--accent);
-  }
-  .switch input:focus-visible + .track {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
   }
   .stats {
     display: flex;
@@ -1538,28 +1503,31 @@
   .seg {
     display: flex;
     flex-shrink: 0;
+    gap: 4px;
   }
   .seg-btn {
     position: relative;
     padding: 8px 14px;
-    background: var(--bg-input);
-    border: 2px solid var(--border);
+    background: transparent;
+    border: none;
+    --pz-fill: var(--bg-input);
+    --pz-edge: var(--border);
+    --pz-edge-w: 2px;
     color: var(--text-secondary);
     font-size: 12.5px;
     font-weight: 600;
-    margin-left: -2px;
   }
   .seg-btn:first-child {
     margin-left: 0;
   }
   .seg-btn:hover {
+    --pz-fill: var(--bg-hover);
     color: var(--text);
   }
   .seg-btn.on {
     color: var(--accent);
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    z-index: 1;
+    --pz-fill: color-mix(in srgb, var(--accent) 14%, var(--bg-input));
+    --pz-edge: var(--accent);
   }
   .save-bar {
     display: flex;

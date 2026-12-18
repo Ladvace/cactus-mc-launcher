@@ -1,4 +1,4 @@
-import { settingsStore } from "$lib/stores/settings.svelte";
+import { settingsStore } from "#lib/stores/settings.svelte";
 import { en } from "./locales/en";
 import { fr } from "./locales/fr";
 import { es } from "./locales/es";

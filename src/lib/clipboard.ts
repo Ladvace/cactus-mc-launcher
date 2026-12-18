@@ -1,4 +1,4 @@
-import { toast } from "$lib/stores/toast.svelte";
+import { toast } from "#lib/stores/toast.svelte";
 
 export async function copyText(text: string, message = "Copied."): Promise<void> {
   try {

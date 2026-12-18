@@ -1,7 +1,7 @@
 <script lang="ts" generics="T extends string = string">
   import type { Snippet } from "svelte";
   import Icon from "./Icon.svelte";
-  import { t } from "$lib/i18n";
+  import { t } from "#lib/i18n";
 
   type Option = { value: T; label: string; disabled?: boolean; muted?: boolean };
 
@@ -182,7 +182,7 @@
       onclick={() => (open = false)}
     ></button>
   {/if}
-  <button
+  <button data-puzzle
     type="button"
     class="trigger"
     {id}
@@ -286,20 +286,23 @@
     /* 9px vertical matches .search-input and .btn so a Select sits flush with
        inputs/buttons on the same toolbar row. */
     padding: 9px 12px;
-    background: var(--bg-input);
-    border: 2px solid var(--border);
+    background: transparent;
+    border: 0;
+    min-height: 36px;
+    box-sizing: border-box;
+    --pz-fill: var(--bg-input);
+    --pz-edge: var(--border);
+    --pz-edge-w: 2px;
     color: var(--text);
     font-size: 13px;
     font-family: inherit;
-    line-height: 1.2;
+    line-height: 18px;
     text-align: left;
     cursor: pointer;
-    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.28);
-    transition: border-color 0.12s;
   }
   .trigger:hover:not(:disabled),
   .trigger:focus-visible {
-    border-color: var(--accent);
+    --pz-edge: var(--accent);
     outline: none;
   }
   .disabled .trigger {

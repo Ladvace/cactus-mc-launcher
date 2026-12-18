@@ -1,13 +1,14 @@
 <script lang="ts">
+  import { instanceIconSrc } from "#lib/instanceIcon";
   import { goto } from "$app/navigation";
   import Icon from "./Icon.svelte";
   import InstanceIcon from "./InstanceIcon.svelte";
   import LoaderIcon from "./LoaderIcon.svelte";
-  import { launchStore } from "$lib/stores/launch.svelte";
-  import { installStore } from "$lib/stores/install.svelte";
-  import { ui } from "$lib/stores/ui.svelte";
-  import { MOD_LOADERS, type Instance } from "$lib/types";
-  import { t } from "$lib/i18n";
+  import { launchStore } from "#lib/stores/launch.svelte";
+  import { installStore } from "#lib/stores/install.svelte";
+  import { ui } from "#lib/stores/ui.svelte";
+  import { MOD_LOADERS, type Instance } from "#lib/types";
+  import { t } from "#lib/i18n";
 
   interface Props {
     instance: Instance;
@@ -96,7 +97,7 @@
     <span class="kind-badge" title={t("card.serverTitle")}>{t("card.serverBadge")}</span>
   {/if}
   {#if cover}
-    <img class="cover-img" src={instance.icon} alt={instance.name} />
+    <img class="cover-img" src={instanceIconSrc(instance.icon)} alt={instance.name} />
     <div class="cover-scrim"></div>
     {@render playButton()}
     <div class="meta on-cover">{@render meta()}</div>

@@ -1,21 +1,22 @@
 <script lang="ts">
-  import Icon from "$lib/components/Icon.svelte";
-  import ProjectModal from "$lib/components/ProjectModal.svelte";
-  import Select from "$lib/components/Select.svelte";
-  import { api } from "$lib/api";
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import { ui } from "$lib/stores/ui.svelte";
+  import { onMount } from "svelte";
+  import Icon from "#lib/components/Icon.svelte";
+  import ProjectModal from "#lib/components/ProjectModal.svelte";
+  import Select from "#lib/components/Select.svelte";
+  import { api } from "#lib/api";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import { ui } from "#lib/stores/ui.svelte";
   import { onDestroy } from "svelte";
-  import { formatCount } from "$lib/format";
-  import { readJson, writeJson } from "$lib/storage";
-  import { t, type MessageKey } from "$lib/i18n";
+  import { formatCount } from "#lib/format";
+  import { readJson, writeJson } from "#lib/storage";
+  import { t, type MessageKey } from "#lib/i18n";
   import {
     SOURCES,
     type ContentCategory,
     type ProjectType,
     type SearchHit,
     type Source,
-  } from "$lib/types";
+  } from "#lib/types";
 
   const tabs: { labelKey: MessageKey; type: ProjectType }[] = [
     { labelKey: "browse.tabModpacks", type: "modpack" },
@@ -134,10 +135,9 @@
     openSource = false;
   }
 
-  $effect(() => {
-    if (allCategories.length === 0) {
-      api.getContentCategories().then((list) => (allCategories = list)).catch(() => {});
-    }
+  // Loaded once: re-fetching whenever the list is empty loops forever on an empty response.
+  onMount(() => {
+    api.getContentCategories().then((list) => (allCategories = list)).catch(() => {});
   });
 
   $effect(() => {
@@ -157,17 +157,13 @@
       .catch(() => {});
   });
 
-  $effect(() => {
-    if (gameVersions.length === 0) {
-      api
-        .getMinecraftVersions()
-        .then((list) => {
-          gameVersions = list.versions
-            .filter((version) => version.type === "release")
-            .map((version) => version.id);
-        })
-        .catch(() => {});
-    }
+  onMount(() => {
+    api
+      .getMinecraftVersions()
+      .then((list) => {
+        gameVersions = list.versions.filter((version) => version.type === "release").map((version) => version.id);
+      })
+      .catch(() => {});
   });
 
   $effect(() => {
@@ -234,7 +230,7 @@
 
   <div class="tabs">
     {#each tabs as tab}
-      <button
+      <button data-puzzle
         class="tab"
         class:active={activeType === tab.type}
         onclick={() => {
@@ -254,7 +250,7 @@
       ariaLabel={t("browse.contentSource")}
       width="160px"
     />
-    <div class="search">
+    <div data-puzzle="field" class="search">
       <Icon name="search" size={16} />
       <input class="search-input" placeholder={t("browse.searchPlaceholder")} bind:value={query} />
     </div>
@@ -265,6 +261,7 @@
     <Select bind:value={sort} options={sortOptions} width="160px" />
     {#if advancedAvailable}
       <button
+        data-puzzle
         class="filters-btn"
         class:on={showFilters || activeFilterCount > 0}
         onclick={() => (showFilters = !showFilters)}
@@ -276,6 +273,7 @@
     {/if}
     <div class="view-toggle" role="group" aria-label={t("browse.viewLabel")}>
       <button
+        data-puzzle
         class="vt"
         class:on={view === "grid"}
         onclick={() => (view = "grid")}
@@ -286,6 +284,7 @@
         <Icon name="grid" size={14} />
       </button>
       <button
+        data-puzzle
         class="vt"
         class:on={view === "list"}
         onclick={() => (view = "list")}
@@ -299,13 +298,13 @@
   </div>
 
   {#if advancedAvailable && showFilters}
-    <div class="filters-panel">
+    <div data-puzzle="container" class="filters-panel">
       {#if showLoader}
         <div class="fgroup">
           <span class="fg-title">{t("browse.environment")}</span>
           <div class="chips">
             {#each envOptions as opt (opt.value)}
-              <button
+              <button data-puzzle
                 class="chip"
                 class:on={environment === opt.value}
                 onclick={() => (environment = opt.value)}
@@ -321,7 +320,7 @@
           <span class="fg-title">{capitalize(group.header)}</span>
           <div class="chips">
             {#each group.items as category (category.name)}
-              <button
+              <button data-puzzle
                 class="chip"
                 class:on={selectedCategories.includes(category.name)}
                 onclick={() => toggleCategory(category.name)}
@@ -353,7 +352,7 @@
   {:else if loading}
     <div class="results" class:list={view === "list"}>
       {#each Array(8) as _, index (index)}
-        <div class="card skel">
+        <div data-puzzle class="card skel">
           <span class="skeleton" style="width:56px;height:56px"></span>
           <div class="card-body">
             <span class="skeleton" style="width:55%;height:14px"></span>
@@ -369,7 +368,7 @@
   {:else}
     <div class="results" class:list={view === "list"}>
       {#each hits as hit (hit.projectId)}
-        <button class="card" onclick={() => openProject(hit)}>
+        <button data-puzzle="card" class="card" onclick={() => openProject(hit)}>
           {#if hit.iconUrl}
             <img class="card-icon" src={hit.iconUrl} alt={hit.title} />
           {:else}
@@ -414,27 +413,29 @@
   .tabs {
     display: flex;
     gap: 4px;
-    border-bottom: 1px solid var(--border-subtle);
     margin-bottom: 20px;
   }
   .tab {
     padding: 10px 14px;
     background: transparent;
     border: none;
-    border-bottom: 3px solid transparent;
     color: var(--text-secondary);
     font-family: var(--font-pixel);
     font-size: 14px;
     font-weight: 500;
-    margin-bottom: -1px;
     transition: color 0.12s, border-color 0.12s;
+    --pz-fill: var(--bg-input);
+    --pz-edge: var(--border);
+    --pz-edge-w: 2px;
   }
   .tab:hover {
     color: var(--text);
+    --pz-fill: var(--bg-hover);
   }
   .tab.active {
     color: var(--accent);
-    border-bottom-color: var(--accent);
+    --pz-fill: color-mix(in srgb, var(--accent) 14%, var(--bg-input));
+    --pz-edge: var(--accent);
   }
   .toolbar {
     display: flex;
@@ -446,46 +447,50 @@
     align-items: center;
     gap: 7px;
     padding: 0 14px;
-    background: var(--bg-input);
-    border: 2px solid var(--border);
     color: var(--text-secondary);
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     flex-shrink: 0;
-    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.28);
     transition: border-color 0.12s, color 0.12s;
+    min-height: 36px;
+    background: transparent;
+    border: 0;
+    --pz-fill: var(--bg-input);
+    --pz-edge: var(--border);
+    --pz-edge-w: 2px;
   }
   .filters-btn:hover,
   .filters-btn.on {
-    border-color: var(--accent);
+    --pz-edge: var(--accent);
     color: var(--text);
   }
   .view-toggle {
     display: inline-flex;
     flex-shrink: 0;
-    border: 2px solid var(--border);
-    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.28);
+    gap: 4px;
   }
   .vt {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 38px;
-    background: var(--bg-input);
-    border: none;
     color: var(--text-muted);
     cursor: pointer;
     transition: color 0.12s, background 0.12s;
-  }
-  .vt + .vt {
-    border-left: 2px solid var(--border);
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    border: 0;
+    --pz-fill: var(--bg-input);
+    --pz-edge: var(--border);
+    --pz-edge-w: 2px;
   }
   .vt:hover {
     color: var(--text);
   }
   .vt.on {
-    background: var(--accent);
+    --pz-fill: var(--accent);
     color: var(--accent-contrast);
   }
   .filters-btn .count {
@@ -619,7 +624,7 @@
   .results {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 14px;
+    gap: 8px;
   }
   .results.list {
     grid-template-columns: 1fr;

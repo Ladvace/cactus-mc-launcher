@@ -1,6 +1,6 @@
-import { boardApi, onBoardSessionRefresh } from "$lib/boardApi";
-import { readJson, removeJson, writeJson } from "$lib/storage";
-import type { BoardSession } from "$lib/types";
+import { boardApi, onBoardSessionRefresh } from "#lib/boardApi";
+import { readJson, removeJson, writeJson } from "#lib/storage";
+import type { BoardSession } from "#lib/types";
 
 const KEY = "cactus:boardSession";
 

@@ -2,19 +2,19 @@
   import { goto } from "$app/navigation";
   import ContextMenu, { type MenuItem } from "./ContextMenu.svelte";
   import Modal from "./Modal.svelte";
-  import { ui } from "$lib/stores/ui.svelte";
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import { launchStore } from "$lib/stores/launch.svelte";
-  import { accountsStore } from "$lib/stores/accounts.svelte";
-  import { boardAuth } from "$lib/stores/boardAuth.svelte";
-  import { boardApi } from "$lib/boardApi";
-  import { api } from "$lib/api";
-  import { fileToIconDataUri } from "$lib/image";
-  import { toast, showError } from "$lib/stores/toast.svelte";
-  import { localServerAddress } from "$lib/serverAddress";
-  import { copyText } from "$lib/clipboard";
-  import { revealPath } from "$lib/reveal";
-  import { t } from "$lib/i18n";
+  import { ui } from "#lib/stores/ui.svelte";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import { launchStore } from "#lib/stores/launch.svelte";
+  import { accountsStore } from "#lib/stores/accounts.svelte";
+  import { boardAuth } from "#lib/stores/boardAuth.svelte";
+  import { boardApi } from "#lib/boardApi";
+  import { api } from "#lib/api";
+  import { fileToIconDataUri } from "#lib/image";
+  import { toast, showError } from "#lib/stores/toast.svelte";
+  import { localServerAddress } from "#lib/serverAddress";
+  import { copyText } from "#lib/clipboard";
+  import { revealPath } from "#lib/reveal";
+  import { t } from "#lib/i18n";
 
   const shareOnline = boardApi.configured();
 

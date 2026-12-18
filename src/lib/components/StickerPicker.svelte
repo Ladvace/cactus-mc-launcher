@@ -1,15 +1,15 @@
 <script lang="ts">
   import Modal from "./Modal.svelte";
   import Icon from "./Icon.svelte";
-  import { t } from "$lib/i18n";
-  import { ui } from "$lib/stores/ui.svelte";
-  import { api } from "$lib/api";
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { emojiToDataUri } from "$lib/image";
-  import { DECOR_SPRITES, spriteToSquareIcon } from "$lib/decor";
+  import { t } from "#lib/i18n";
+  import { ui } from "#lib/stores/ui.svelte";
+  import { api } from "#lib/api";
+  import { settingsStore } from "#lib/stores/settings.svelte";
+  import { emojiToDataUri } from "#lib/image";
+  import { DECOR_SPRITES, spriteToSquareIcon } from "#lib/decor";
   import { openUrl } from "@tauri-apps/plugin-opener";
-  import { LINKS } from "$lib/links";
-  import type { Sticker } from "$lib/types";
+  import { LINKS } from "#lib/links";
+  import type { Sticker } from "#lib/types";
 
   const picker = $derived(ui.stickerPicker);
   const open = $derived(!!picker);
@@ -192,17 +192,17 @@
 >
   {#if picker}
     <div class="tabs">
-      <button class="tab" class:active={tab === "decor"} onclick={() => (tab = "decor")}>
+      <button data-puzzle class="tab" class:active={tab === "decor"} onclick={() => (tab = "decor")}>
         Cactus
       </button>
-      <button
+      <button data-puzzle
         class="tab"
         class:active={tab === "stickers"}
         onclick={() => (tab = "stickers")}
       >
         <Icon name="sparkles" size={14} /> {t("sticker.stickers")}
       </button>
-      <button
+      <button data-puzzle
         class="tab"
         class:active={tab === "emoji"}
         onclick={() => (tab = "emoji")}
@@ -251,7 +251,7 @@
           <p class="tiny">{t("sticker.changeLater")}</p>
         </div>
       {:else}
-        <div class="search">
+        <div data-puzzle="field" class="search">
           <Icon name="search" size={16} />
           <input
             class="search-input"
@@ -336,7 +336,6 @@
   .tabs {
     display: flex;
     gap: 4px;
-    border-bottom: 1px solid var(--border-subtle);
     margin-bottom: 16px;
   }
   .tab {
@@ -346,19 +345,22 @@
     padding: 8px 12px;
     background: transparent;
     border: none;
-    border-bottom: 3px solid transparent;
     color: var(--text-secondary);
     font-family: var(--font-pixel);
     font-size: 13px;
     font-weight: 500;
-    margin-bottom: -1px;
+    --pz-fill: var(--bg-input);
+    --pz-edge: var(--border);
+    --pz-edge-w: 2px;
   }
   .tab:hover {
     color: var(--text);
+    --pz-fill: var(--bg-hover);
   }
   .tab.active {
     color: var(--accent);
-    border-bottom-color: var(--accent);
+    --pz-fill: color-mix(in srgb, var(--accent) 14%, var(--bg-input));
+    --pz-edge: var(--accent);
   }
 
   .search {

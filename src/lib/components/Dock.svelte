@@ -1,20 +1,20 @@
 <script lang="ts">
-  import { browser } from "$app/environment";
-  import { page } from "$app/stores";
+  import { browser } from "$app/env";
+  import { page } from "$app/state";
   import { goto } from "$app/navigation";
   import Icon from "./Icon.svelte";
   import InstanceIcon from "./InstanceIcon.svelte";
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import { installStore, toPct } from "$lib/stores/install.svelte";
-  import { launchStore } from "$lib/stores/launch.svelte";
-  import { accountsStore } from "$lib/stores/accounts.svelte";
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { groupCovers } from "$lib/stores/groupCovers.svelte";
-  import { skinFace } from "$lib/skin";
-  import { ui } from "$lib/stores/ui.svelte";
-  import { DECOR_THEMES } from "$lib/themes";
-  import { t } from "$lib/i18n";
-  import type { Instance } from "$lib/types";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import { installStore, toPct } from "#lib/stores/install.svelte";
+  import { launchStore } from "#lib/stores/launch.svelte";
+  import { accountsStore } from "#lib/stores/accounts.svelte";
+  import { settingsStore } from "#lib/stores/settings.svelte";
+  import { groupCovers } from "#lib/stores/groupCovers.svelte";
+  import { skinFace } from "#lib/skin";
+  import { ui } from "#lib/stores/ui.svelte";
+  import { DECOR_THEMES } from "#lib/themes";
+  import { t } from "#lib/i18n";
+  import type { Instance } from "#lib/types";
 
   interface Props {
     onCreate: () => void;
@@ -30,7 +30,7 @@
     DECOR_THEMES.find((decorTheme) => decorTheme.id === (settingsStore.settings.decorTheme ?? ""))?.peek
   );
 
-  const path = $derived($page.url.pathname);
+  const path = $derived(page.url.pathname);
 
   let winH = $state(browser ? window.innerHeight : 900);
 
@@ -248,7 +248,7 @@
 </script>
 
 <div class="dock-wrap" data-pos={pos}>
-  <div
+  <div data-puzzle="container"
     class="dock"
     bind:this={dockEl}
     role="toolbar"
@@ -272,6 +272,7 @@
         {@const preparing =
           item.kind === "instance" && launchStore.isBusy(item.instance.id) && !running}
         <button
+          data-puzzle
           class="dock-item"
           class:active={active || activeInstance}
           class:running
@@ -356,7 +357,7 @@
 
 {#if overflowMenu}
   <button class="ov-backdrop" aria-label={t("dock.closeMenu")} onclick={() => (overflowMenu = null)}></button>
-  <div class="ov-menu" style={overflowMenu}>
+  <div data-puzzle="container" class="ov-menu" style={overflowMenu}>
     {#each overflowList as entry (entry.kind === "folder" ? `folder:${entry.name}` : entry.instance.id)}
       {#if entry.kind === "folder"}
         <button class="ov-item" onclick={() => openOverflowFolder(entry.name)}>
@@ -478,7 +479,10 @@
     flex-shrink: 0;
     border: 2px solid transparent;
     border-radius: 0;
-    background: var(--bg-card);
+    background: transparent;
+    --pz-fill: var(--bg-card);
+    --pz-edge: var(--border-subtle);
+    --pz-edge-w: 2px;
     color: var(--text-secondary);
     display: flex;
     align-items: center;
@@ -505,14 +509,14 @@
   }
   .dock-item:hover {
     color: var(--text);
-    border-color: var(--accent);
+    --pz-edge: var(--accent);
   }
   .dock-item.active {
     color: var(--accent);
-    border-color: var(--border);
+    --pz-edge: var(--border);
   }
   .dock-item.running {
-    border-color: var(--success);
+    --pz-edge: var(--success);
   }
   .run-dot {
     position: absolute;

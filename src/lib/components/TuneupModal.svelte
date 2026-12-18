@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { api } from "$lib/api";
-  import { t } from "$lib/i18n";
-  import { toast } from "$lib/stores/toast.svelte";
-  import { sliderFill } from "$lib/slider";
-  import type { TuneupPlan } from "$lib/types";
+  import { api } from "#lib/api";
+  import { t } from "#lib/i18n";
+  import { toast } from "#lib/stores/toast.svelte";
+  import { sliderFill } from "#lib/slider";
+  import type { TuneupPlan } from "#lib/types";
   import Modal from "./Modal.svelte";
 
   interface Props {

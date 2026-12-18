@@ -11,7 +11,7 @@ use rsa::pkcs1::{DecodeRsaPrivateKey, DecodeRsaPublicKey};
 use rsa::pkcs1v15::SigningKey;
 use rsa::pkcs8::{DecodePrivateKey, DecodePublicKey, EncodePublicKey};
 use rsa::signature::{SignatureEncoding, Signer};
-use rsa::{RsaPrivateKey, RsaPublicKey};
+use rsa::{PrivateKey, PublicKey};
 use serde::Serialize;
 use sha2::Sha256;
 use tauri::{AppHandle, Manager};
@@ -143,8 +143,8 @@ fn public_key_spki_b64(public_pem: &str) -> Result<String> {
     let der = base64::engine::general_purpose::STANDARD
         .decode(pem_body(public_pem))
         .map_err(|err| AppError::Other(format!("bad public key: {err}")))?;
-    let key = RsaPublicKey::from_public_key_der(&der)
-        .or_else(|_| RsaPublicKey::from_pkcs1_der(&der))
+    let key = PublicKey::from_public_key_der(&der)
+        .or_else(|_| PublicKey::from_pkcs1_der(&der))
         .map_err(|err| AppError::Other(format!("parse public key: {err}")))?;
     let spki = key
         .to_public_key_der()
@@ -159,8 +159,8 @@ fn sign_nonce(private_pem: &str, data: &[u8]) -> Result<String> {
     let der = base64::engine::general_purpose::STANDARD
         .decode(pem_body(private_pem))
         .map_err(|err| AppError::Other(format!("bad private key: {err}")))?;
-    let key = RsaPrivateKey::from_pkcs8_der(&der)
-        .or_else(|_| RsaPrivateKey::from_pkcs1_der(&der))
+    let key = PrivateKey::from_pkcs8_der(&der)
+        .or_else(|_| PrivateKey::from_pkcs1_der(&der))
         .map_err(|err| AppError::Other(format!("parse private key: {err}")))?;
     let signature = SigningKey::<Sha256>::new(key).sign(data);
     Ok(base64::engine::general_purpose::STANDARD.encode(signature.to_bytes()))

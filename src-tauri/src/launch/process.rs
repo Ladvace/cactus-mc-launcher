@@ -60,14 +60,47 @@ fn describe_exit(status: &std::process::ExitStatus) -> String {
     "Exited".to_string()
 }
 
-fn emit_log(app: &AppHandle, id: &str, line: String) {
+fn emit_log(app: &AppHandle, id: &str, lines: Vec<String>) {
+    if lines.is_empty() {
+        return;
+    }
     let _ = app.emit(
         EVENT_LOG,
         LogEvent {
             instance_id: id.to_string(),
-            line,
+            lines,
         },
     );
+}
+
+const LOG_FLUSH_INTERVAL: std::time::Duration = std::time::Duration::from_millis(100);
+const LOG_BATCH_MAX: usize = 500;
+
+async fn forward_lines<R>(app: AppHandle, id: String, reader: R)
+where
+    R: tokio::io::AsyncRead + Unpin,
+{
+    let mut lines = BufReader::new(reader).lines();
+    let mut buffer: Vec<String> = Vec::new();
+    let mut ticker = tokio::time::interval(LOG_FLUSH_INTERVAL);
+    ticker.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
+    loop {
+        tokio::select! {
+            line = lines.next_line() => match line {
+                Ok(Some(line)) => {
+                    buffer.push(line);
+                    if buffer.len() >= LOG_BATCH_MAX {
+                        emit_log(&app, &id, std::mem::take(&mut buffer));
+                    }
+                }
+                _ => break,
+            },
+            _ = ticker.tick(), if !buffer.is_empty() => {
+                emit_log(&app, &id, std::mem::take(&mut buffer));
+            }
+        }
+    }
+    emit_log(&app, &id, buffer);
 }
 
 fn emit_status(app: &AppHandle, id: &str, state: &str, message: Option<String>) {
@@ -144,14 +177,7 @@ pub fn spawn_and_monitor(
     emit_status(&app, &instance_id, "running", None);
 
     if let Some(stdout) = child.stdout.take() {
-        let app = app.clone();
-        let id = instance_id.clone();
-        tokio::spawn(async move {
-            let mut lines = BufReader::new(stdout).lines();
-            while let Ok(Some(line)) = lines.next_line().await {
-                emit_log(&app, &id, line);
-            }
-        });
+        tokio::spawn(forward_lines(app.clone(), instance_id.clone(), stdout));
     }
 
     let (kill_tx, kill_rx) = oneshot::channel::<()>();
@@ -181,9 +207,8 @@ pub fn spawn_and_monitor(
             if !lines.is_empty() {
                 // Keep the last chunk to avoid flooding the UI on huge dumps.
                 let start = lines.len().saturating_sub(200);
-                for line in &lines[start..] {
-                    emit_log(&app, &instance_id, line.to_string());
-                }
+                let tail = lines[start..].iter().map(|line| line.to_string()).collect();
+                emit_log(&app, &instance_id, tail);
             }
         }
 
@@ -228,24 +253,11 @@ pub fn spawn_server(
         .into_iter()
         .flatten()
     {
-        let app = app.clone();
-        let id = instance_id.clone();
-        tokio::spawn(async move {
-            match pipe {
-                Pipe::Out(stdout) => {
-                    let mut lines = BufReader::new(stdout).lines();
-                    while let Ok(Some(line)) = lines.next_line().await {
-                        emit_log(&app, &id, line);
-                    }
-                }
-                Pipe::Err(stderr) => {
-                    let mut lines = BufReader::new(stderr).lines();
-                    while let Ok(Some(line)) = lines.next_line().await {
-                        emit_log(&app, &id, line);
-                    }
-                }
-            }
-        });
+        let (app, id) = (app.clone(), instance_id.clone());
+        match pipe {
+            Pipe::Out(stdout) => tokio::spawn(forward_lines(app, id, stdout)),
+            Pipe::Err(stderr) => tokio::spawn(forward_lines(app, id, stderr)),
+        };
     }
 
     let mut stdin = child.stdin.take();

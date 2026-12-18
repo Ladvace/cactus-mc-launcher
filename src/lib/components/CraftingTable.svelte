@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { MATERIALS, MATERIAL_TEX, RECIPES, RECIPE_COUNT, matchRecipe, texUrl, type MaterialId } from "$lib/crafting";
-  import { craftingStore } from "$lib/stores/crafting.svelte";
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { toast } from "$lib/stores/toast.svelte";
-  import { playClick } from "$lib/sound";
-  import { t } from "$lib/i18n";
+  import { MATERIALS, MATERIAL_TEX, RECIPES, RECIPE_COUNT, matchRecipe, texUrl, type MaterialId } from "#lib/crafting";
+  import { craftingStore } from "#lib/stores/crafting.svelte";
+  import { settingsStore } from "#lib/stores/settings.svelte";
+  import { toast } from "#lib/stores/toast.svelte";
+  import { playClick } from "#lib/sound";
+  import { t } from "#lib/i18n";
 
   let { open, onClose }: { open: boolean; onClose: () => void } = $props();
 

@@ -1,11 +1,11 @@
 import { listen } from "@tauri-apps/api/event";
-import { api } from "$lib/api";
+import { api } from "#lib/api";
 import type {
   LaunchLogEvent,
   LaunchProgressEvent,
   LaunchState,
   LaunchStatusEvent,
-} from "$lib/types";
+} from "#lib/types";
 import { instancesStore } from "./instances.svelte";
 
 const MAX_LOG_LINES = 2000;
@@ -52,7 +52,7 @@ class LaunchStore {
 
     await listen<LaunchLogEvent>("launch-log", (event) => {
       const runtime = this.ensure(event.payload.instanceId);
-      runtime.logs.push(event.payload.line);
+      runtime.logs.push(...event.payload.lines);
       if (runtime.logs.length > MAX_LOG_LINES) {
         runtime.logs.splice(0, runtime.logs.length - MAX_LOG_LINES);
       }

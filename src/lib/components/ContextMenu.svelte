@@ -54,7 +54,7 @@
   onresize={onClose}
 />
 
-<div
+<div data-puzzle="container"
   bind:this={menuEl}
   class="menu"
   style="left:{pos?.x ?? x}px; top:{pos?.y ?? y}px; visibility:{pos

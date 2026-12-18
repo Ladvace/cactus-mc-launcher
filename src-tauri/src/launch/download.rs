@@ -1,9 +1,33 @@
 use std::path::{Path, PathBuf};
+use std::time::{Duration, Instant};
 
 use futures::stream::{self, StreamExt};
 use sha1::{Digest, Sha1};
 
 use crate::error::{AppError, Result};
+
+pub struct ProgressThrottle {
+    last: Option<Instant>,
+}
+
+impl ProgressThrottle {
+    const INTERVAL: Duration = Duration::from_millis(100);
+
+    pub fn new() -> Self {
+        Self { last: None }
+    }
+
+    pub fn ready(&mut self, done: usize, total: usize) -> bool {
+        let now = Instant::now();
+        let due = self.last.is_none_or(|last| now.duration_since(last) >= Self::INTERVAL);
+        if due || done >= total {
+            self.last = Some(now);
+            true
+        } else {
+            false
+        }
+    }
+}
 
 #[derive(Clone)]
 pub struct DownloadTask {
@@ -81,7 +105,10 @@ where
 {
     let total = tasks.len();
     let mut done = 0;
-    on_progress(done, total);
+    let mut throttle = ProgressThrottle::new();
+    if throttle.ready(done, total) {
+        on_progress(done, total);
+    }
 
     let mut stream = stream::iter(tasks)
         .map(|task| {
@@ -93,7 +120,9 @@ where
     while let Some(result) = stream.next().await {
         result?;
         done += 1;
-        on_progress(done, total);
+        if throttle.ready(done, total) {
+            on_progress(done, total);
+        }
     }
 
     Ok(())

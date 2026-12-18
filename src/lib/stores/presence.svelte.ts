@@ -1,7 +1,7 @@
-import { boardApi } from "$lib/boardApi";
-import { readJson, writeJson } from "$lib/storage";
-import { boardAuth } from "$lib/stores/boardAuth.svelte";
-import type { PresencePlayer } from "$lib/types";
+import { boardApi } from "#lib/boardApi";
+import { readJson, writeJson } from "#lib/storage";
+import { boardAuth } from "#lib/stores/boardAuth.svelte";
+import type { PresencePlayer } from "#lib/types";
 
 const KEY = "cactus:presence";
 const POLL_MS = 20000;

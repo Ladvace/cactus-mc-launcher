@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import { t } from "$lib/i18n";
+  import { t } from "#lib/i18n";
 
   interface Props {
     title: string;
@@ -27,7 +27,7 @@
     onclick={onClose}
     onkeydown={() => {}}
   >
-    <div
+    <div data-puzzle="container"
       class="modal"
       role="dialog"
       aria-modal="true"

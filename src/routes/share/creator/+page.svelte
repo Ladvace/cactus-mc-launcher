@@ -1,15 +1,15 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
-  import Icon from "$lib/components/Icon.svelte";
-  import Select from "$lib/components/Select.svelte";
-  import { boardApi } from "$lib/boardApi";
-  import { boardAuth } from "$lib/stores/boardAuth.svelte";
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import { accountsStore } from "$lib/stores/accounts.svelte";
-  import { ui } from "$lib/stores/ui.svelte";
-  import { toast } from "$lib/stores/toast.svelte";
-  import { t } from "$lib/i18n";
-  import type { OwnedBoard } from "$lib/types";
+  import Icon from "#lib/components/Icon.svelte";
+  import Select from "#lib/components/Select.svelte";
+  import { boardApi } from "#lib/boardApi";
+  import { boardAuth } from "#lib/stores/boardAuth.svelte";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import { accountsStore } from "#lib/stores/accounts.svelte";
+  import { ui } from "#lib/stores/ui.svelte";
+  import { toast } from "#lib/stores/toast.svelte";
+  import { t } from "#lib/i18n";
+  import type { OwnedBoard } from "#lib/types";
 
   const ready = boardApi.configured();
 
@@ -242,11 +242,11 @@
   <h1>{myBoard ? t("community.yourBoard") : t("community.createBoard")}</h1>
 
   {#if !ready}
-    <div class="panel">
+    <div data-puzzle="container" class="panel">
       <p class="muted">{t("community.boardsNotConfigured")}</p>
     </div>
   {:else if !account}
-    <div class="panel">
+    <div data-puzzle="container" class="panel">
       <h3>{t("community.addMicrosoftAccount")}</h3>
       <p class="muted">{t("community.boardsTiedToAccount")}</p>
       <button class="btn primary" onclick={() => ui.openAccounts()}>
@@ -255,13 +255,13 @@
     </div>
   {:else if !boardAuth.signedIn || boardAuth.session?.uuid !== account.uuid}
     {#if boardAuth.error}
-      <div class="panel">
+      <div data-puzzle="container" class="panel">
         <p class="muted">{t("community.creatorSessionFailedPrefix")} <strong>{account.username}</strong>.</p>
         <p class="err">{boardAuth.error}</p>
         <button class="btn ghost" onclick={() => boardAuth.login()}>{t("common.retry")}</button>
       </div>
     {:else}
-      <div class="panel board-skeleton">
+      <div data-puzzle="container" class="panel board-skeleton">
         <span class="skeleton" style="width:44px;height:44px;border-radius:10px"></span>
         <div class="board-skel-lines">
           <span class="skeleton" style="width:40%;height:15px"></span>
@@ -276,7 +276,7 @@
     </div>
 
     {#if loadingBoards}
-      <div class="panel board-skeleton">
+      <div data-puzzle="container" class="panel board-skeleton">
         <span class="skeleton" style="width:44px;height:44px;border-radius:10px"></span>
         <div class="board-skel-lines">
           <span class="skeleton" style="width:40%;height:15px"></span>
@@ -286,7 +286,7 @@
     {/if}
 
     {#if myBoard}
-      <div class="panel">
+      <div data-puzzle="container" class="panel">
         <div class="edit-head">
           <h3>{t("community.yourBoardHandle", { handle: myBoard.handle })}</h3>
           <button class="link view" onclick={() => goto(`/share/${myBoard.handle}`)}>{t("community.viewPublicPage")}</button>
@@ -318,7 +318,7 @@
     {/if}
 
     {#if !boards.length && !loadingBoards}
-      <div class="panel">
+      <div data-puzzle="container" class="panel">
         <h3>{t("community.createYourBoard")}</h3>
         <div class="form">
           <input class="input" placeholder={t("community.handlePlaceholder")} bind:value={handle} />
@@ -338,7 +338,7 @@
       </div>
     {/if}
 
-    <div class="panel">
+    <div data-puzzle="container" class="panel">
       <h3>{t("community.publishInstance")}</h3>
       <p class="muted">{publishTo ? t("community.snapshotToBoard", { handle: publishTo }) : t("community.snapshotStandalone")}</p>
       <div class="form">
@@ -353,7 +353,7 @@
     </div>
 
     {#if myBoard}
-      <div class="panel">
+      <div data-puzzle="container" class="panel">
         <h3>{t("community.postAnnouncementTo", { handle: myBoard.handle })}</h3>
         <textarea class="input" rows="2" placeholder={t("community.announcementPlaceholder")} bind:value={messageBody}></textarea>
         <button class="btn ghost mt" disabled={postingMsg || !messageBody.trim()} onclick={postMessage}>

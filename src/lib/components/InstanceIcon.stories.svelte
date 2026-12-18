@@ -1,5 +1,5 @@
 <script module>
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/sveltekit";
   import InstanceIcon from "./InstanceIcon.svelte";
 
   const base = { icon: null, mcVersion: "1.20.1", loaderVersion: null };

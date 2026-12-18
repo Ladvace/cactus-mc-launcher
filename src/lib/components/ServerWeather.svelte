@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { api } from "$lib/api";
-  import { t } from "$lib/i18n";
-  import { boardApi } from "$lib/boardApi";
+  import { api } from "#lib/api";
+  import { t } from "#lib/i18n";
+  import { boardApi } from "#lib/boardApi";
   import Sparkline from "./Sparkline.svelte";
-  import type { ServerStatus, ServerSample } from "$lib/types";
+  import type { ServerStatus, ServerSample } from "#lib/types";
 
   let { address }: { address: string } = $props();
 

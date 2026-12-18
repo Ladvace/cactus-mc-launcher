@@ -1,4 +1,4 @@
-import type { Instance } from "$lib/types";
+import type { Instance } from "#lib/types";
 
 class UiStore {
   createInstanceOpen = $state(false);

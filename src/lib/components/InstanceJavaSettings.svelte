@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { toast } from "$lib/stores/toast.svelte";
-  import { requiredJavaMajor } from "$lib/java";
-  import { t } from "$lib/i18n";
-  import type { Instance } from "$lib/types";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import { settingsStore } from "#lib/stores/settings.svelte";
+  import { toast } from "#lib/stores/toast.svelte";
+  import { requiredJavaMajor } from "#lib/java";
+  import { t } from "#lib/i18n";
+  import type { Instance } from "#lib/types";
 
   let { instance, isServer = false }: { instance: Instance; isServer?: boolean } =
     $props();
@@ -79,7 +79,7 @@
   }
 </script>
 
-<section class="card-block">
+<section data-puzzle="container" class="card-block">
   <div class="head">
     <h3>{t("instance.javaMemory")}</h3>
     <span class="muted">{t("instance.overridesHint")}</span>

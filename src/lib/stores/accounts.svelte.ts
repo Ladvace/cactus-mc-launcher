@@ -1,6 +1,6 @@
 import { listen } from "@tauri-apps/api/event";
-import { api } from "$lib/api";
-import type { AccountInfo, DeviceCodeEvent } from "$lib/types";
+import { api } from "#lib/api";
+import type { AccountInfo, DeviceCodeEvent } from "#lib/types";
 import { settingsStore } from "./settings.svelte";
 
 export interface DeviceCodeState extends DeviceCodeEvent {

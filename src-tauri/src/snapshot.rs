@@ -501,7 +501,7 @@ fn has_entry(pack: &Path, name: &str) -> Result<bool> {
     let file = std::fs::File::open(pack)?;
     let zip =
         zip::ZipArchive::new(file)?;
-    let found = zip.file_names().any(|entry_name| entry_name == name);
+    let found = zip.file_names().any(|entry_name| entry_name.is_ok_and(|entry_name| entry_name == name));
     Ok(found)
 }
 

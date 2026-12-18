@@ -1,8 +1,8 @@
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import { invoke } from "@tauri-apps/api/core";
 import { check, type Update } from "@tauri-apps/plugin-updater";
 import { relaunch } from "@tauri-apps/plugin-process";
-import { toast } from "$lib/stores/toast.svelte";
+import { toast } from "#lib/stores/toast.svelte";
 
 type Phase = "idle" | "available" | "downloading" | "installing";
 

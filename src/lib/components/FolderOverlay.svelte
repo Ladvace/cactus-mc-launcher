@@ -2,12 +2,12 @@
   import Modal from "./Modal.svelte";
   import InstanceCard from "./InstanceCard.svelte";
   import Icon from "./Icon.svelte";
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import { groupCovers } from "$lib/stores/groupCovers.svelte";
-  import { ui } from "$lib/stores/ui.svelte";
-  import { fileToIconDataUri } from "$lib/image";
-  import { toast } from "$lib/stores/toast.svelte";
-  import { t } from "$lib/i18n";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import { groupCovers } from "#lib/stores/groupCovers.svelte";
+  import { ui } from "#lib/stores/ui.svelte";
+  import { fileToIconDataUri } from "#lib/image";
+  import { toast } from "#lib/stores/toast.svelte";
+  import { t } from "#lib/i18n";
 
   interface Props {
     name: string | null;

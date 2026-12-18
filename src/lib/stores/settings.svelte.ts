@@ -1,5 +1,5 @@
-import { api } from "$lib/api";
-import type { Settings } from "$lib/types";
+import { api } from "#lib/api";
+import type { Settings } from "#lib/types";
 
 const DEFAULTS: Settings = {
   theme: "dark",

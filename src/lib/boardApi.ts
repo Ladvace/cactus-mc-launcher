@@ -1,5 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
-import { api } from "$lib/api";
+import { api } from "#lib/api";
 import type {
   Board,
   BoardCard,
@@ -9,7 +9,7 @@ import type {
   PresencePlayer,
   ServerSample,
   SnapshotManifest,
-} from "$lib/types";
+} from "#lib/types";
 
 const TRAILING_SLASH_RE = /\/$/;
 /** Max size of a downloaded board snapshot before import (snapshots are config +

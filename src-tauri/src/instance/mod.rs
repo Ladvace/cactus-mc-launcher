@@ -1,3 +1,4 @@
+pub mod icon;
 pub mod store;
 
 use chrono::{DateTime, Utc};
@@ -31,7 +32,6 @@ pub struct Instance {
     /// instances created before this field existed still deserialize.
     #[serde(default)]
     pub kind: InstanceKind,
-    /// Optional icon: a filename relative to the instance folder, or a data URI.
     pub icon: Option<String>,
     pub mc_version: String,
     pub loader: ModLoader,

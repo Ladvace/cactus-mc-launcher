@@ -1,17 +1,18 @@
 <script lang="ts">
+  import { puzzleGrid } from "#lib/puzzle";
   import { openUrl } from "@tauri-apps/plugin-opener";
-  import { t } from "$lib/i18n";
-  import { api } from "$lib/api";
-  import { copyText } from "$lib/clipboard";
-  import { formatCount } from "$lib/format";
-  import { serversStore } from "$lib/stores/servers.svelte";
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import { toast } from "$lib/stores/toast.svelte";
-  import type { ServerStatus, BrowseServer } from "$lib/types";
-  import type { FeaturedServer } from "$lib/servers";
-  import Icon from "$lib/components/Icon.svelte";
-  import Select from "$lib/components/Select.svelte";
-  import ContextMenu, { type MenuItem } from "$lib/components/ContextMenu.svelte";
+  import { t } from "#lib/i18n";
+  import { api } from "#lib/api";
+  import { copyText } from "#lib/clipboard";
+  import { formatCount } from "#lib/format";
+  import { serversStore } from "#lib/stores/servers.svelte";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import { toast } from "#lib/stores/toast.svelte";
+  import type { ServerStatus, BrowseServer } from "#lib/types";
+  import type { FeaturedServer } from "#lib/servers";
+  import Icon from "#lib/components/Icon.svelte";
+  import Select from "#lib/components/Select.svelte";
+  import ContextMenu, { type MenuItem } from "#lib/components/ContextMenu.svelte";
 
   type Ping = { state: "loading" | "online" | "offline"; status?: ServerStatus };
 
@@ -200,10 +201,10 @@
   </header>
 
   <div class="seg">
-    <button class="seg-btn" class:on={view === "mine"} onclick={() => (view = "mine")}>
+    <button class="seg-btn" data-puzzle class:on={view === "mine"} onclick={() => (view = "mine")}>
       {t("servers.myServers")}
     </button>
-    <button class="seg-btn" class:on={view === "discover"} onclick={() => (view = "discover")}>
+    <button class="seg-btn" data-puzzle class:on={view === "discover"} onclick={() => (view = "discover")}>
       <Icon name="compass" size={14} /> {t("servers.discover")}
     </button>
   </div>
@@ -222,10 +223,10 @@
     <p class="empty">{t("servers.emptyPrefix")}<button class="link" onclick={() => serversStore.reset()}>{t("servers.restoreDefaults")}</button>.</p>
   {/if}
 
-  <div class="grid">
+  <div class="grid" use:puzzleGrid>
     {#each serversStore.servers as server (server.address)}
       {@const ping = pings[server.address]}
-      <div class="card">
+      <div class="card" data-puzzle data-puzzle-key={server.address}>
         <button class="remove" title={t("common.remove")} aria-label={t("servers.removeServerAria", { name: server.name })} onclick={() => removeServer(server.address)}>✕</button>
 
         <div class="card-head">
@@ -284,7 +285,7 @@
   </div>
   {:else}
     <div class="discover-toolbar">
-      <div class="search">
+      <div data-puzzle="field" class="search">
         <Icon name="search" size={16} />
         <input class="search-input" placeholder={t("servers.discoverSearch")} bind:value={dQuery} />
       </div>
@@ -297,17 +298,17 @@
         <button class="btn ghost sm" onclick={discoverSearch}>{t("common.retry")}</button>
       </div>
     {:else if dLoading}
-      <div class="grid">
+      <div class="grid" use:puzzleGrid>
         {#each Array(8) as _, index (index)}
-          <div class="card"><span class="skeleton" style="width:100%;height:96px"></span></div>
+          <div class="card" data-puzzle><span class="skeleton" style="width:100%;height:96px"></span></div>
         {/each}
       </div>
     {:else if dHits.length === 0}
       <p class="d-status">{t("servers.discoverEmpty")}</p>
     {:else}
-      <div class="grid">
+      <div class="grid" use:puzzleGrid>
         {#each dHits as srv (srv.address)}
-          <div class="card">
+          <div class="card" data-puzzle data-puzzle-key={srv.address}>
             <div class="card-head">
               <div class="icon">
                 {#if srv.favicon}
@@ -400,19 +401,19 @@
   }
   .seg {
     display: inline-flex;
-    gap: 2px;
+    gap: 4px;
     margin-bottom: 1.1rem;
-    padding: 3px;
-    background: var(--bg-input);
-    border: 2px solid var(--border);
   }
   .seg-btn {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 7px 16px;
+    padding: 8px 18px;
     background: transparent;
     border: none;
+    --pz-fill: var(--bg-input);
+    --pz-edge: var(--border);
+    --pz-edge-w: 2px;
     color: var(--text-secondary);
     font-size: 0.85rem;
     font-weight: 600;
@@ -422,8 +423,13 @@
   .seg-btn:hover {
     color: var(--text);
   }
+  .seg-btn:not(.on):hover {
+    --pz-fill: var(--bg-hover);
+    color: var(--text);
+  }
   .seg-btn.on {
-    background: var(--accent);
+    --pz-fill: var(--accent);
+    --pz-edge: color-mix(in srgb, var(--accent) 60%, #000);
     color: var(--accent-contrast);
   }
   .discover-toolbar {
@@ -542,7 +548,6 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     grid-auto-rows: 1fr;
-    gap: 0.9rem;
   }
   .card {
     position: relative;
@@ -550,10 +555,8 @@
     flex-direction: column;
     gap: 0.55rem;
     height: 100%;
-    padding: 0.9rem 1rem;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius, 10px);
+    padding: 1.5rem;
+    --pz-fill: var(--bg-card);
   }
   .remove {
     position: absolute;

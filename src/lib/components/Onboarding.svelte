@@ -1,16 +1,16 @@
 <script lang="ts">
   import { fly } from "svelte/transition";
   import { quintOut } from "svelte/easing";
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { accountsStore } from "$lib/stores/accounts.svelte";
-  import { THEME_PRESETS, type ThemePreset } from "$lib/themes";
-  import { backgroundCss, animClass } from "$lib/background";
-  import { ui } from "$lib/stores/ui.svelte";
-  import { writeJson } from "$lib/storage";
-  import { copyText } from "$lib/clipboard";
-  import { t } from "$lib/i18n";
+  import { settingsStore } from "#lib/stores/settings.svelte";
+  import { accountsStore } from "#lib/stores/accounts.svelte";
+  import { THEME_PRESETS, type ThemePreset } from "#lib/themes";
+  import { backgroundCss, animClass } from "#lib/background";
+  import { ui } from "#lib/stores/ui.svelte";
+  import { writeJson } from "#lib/storage";
+  import { copyText } from "#lib/clipboard";
+  import { t } from "#lib/i18n";
   import LanguageSelect from "./LanguageSelect.svelte";
-  import { LINKS } from "$lib/links";
+  import { LINKS } from "#lib/links";
   import { openUrl } from "@tauri-apps/plugin-opener";
   import Icon from "./Icon.svelte";
 
@@ -72,7 +72,7 @@
 
   <button class="skip" onclick={() => finish(false)}>{t("common.skip")}</button>
 
-  <div class="card">
+  <div data-puzzle="container" class="card">
     {#key step}
       <div
         class="step"

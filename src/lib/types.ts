@@ -263,7 +263,7 @@ export interface LaunchProgressEvent {
 
 export interface LaunchLogEvent {
   instanceId: string;
-  line: string;
+  lines: string[];
 }
 
 export interface AccountInfo {

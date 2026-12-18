@@ -36,25 +36,42 @@ fn parse_metadata_versions(xml: &str) -> Vec<String> {
     out
 }
 
+// NeoForge embeds the MC version, padded: 1.21 -> "21.0.", 1.21.1 -> "21.1.", 26.1 -> "26.1.0.".
+fn neoforge_prefix(mc: &str) -> String {
+    let (parts_wanted, rest) = match mc.strip_prefix("1.") {
+        Some(rest) => (2, rest),
+        None => (3, mc),
+    };
+    let mut parts: Vec<&str> = rest.split('.').collect();
+    while parts.len() < parts_wanted {
+        parts.push("0");
+    }
+    format!("{}.", parts.join("."))
+}
+
 /// For a Minecraft version, decide whether a raw metadata version belongs to it
 /// and what the user-facing loader version string is.
-///
-/// - Forge metadata versions look like `1.20.1-47.2.0` → we strip the `mc-` prefix.
-/// - NeoForge (1.20.2+) versions look like `21.1.66` where `21.1` maps to MC
-///   `1.21.1` (and `.0` minor means no trailing patch, e.g. `21.0.x` → `1.21`).
 fn match_version(loader: ModLoader, mc: &str, raw: &str) -> Option<String> {
     match loader {
-        // Forge keeps the "<mc>-<forge>" scheme (both "1.20.1-47.4.21" and the
-        // newer "26.2-65.0.4"), so stripping "<mc>-" works for all eras.
         ModLoader::Forge => raw.strip_prefix(&format!("{mc}-")).map(|stripped| stripped.to_string()),
-        // NeoForge encodes the Minecraft version in its own version string:
-        // old MC "1.X.Y" drops the leading "1." ("1.21.1" -> "21.1.x"), while
-        // new MC like "26.2" is used as-is ("26.2" -> "26.2.0.x").
-        _ => {
-            let sig = mc.strip_prefix("1.").unwrap_or(mc);
-            let prefix = format!("{sig}.");
-            raw.starts_with(&prefix).then(|| raw.to_string())
-        }
+        _ => raw.starts_with(&neoforge_prefix(mc)).then(|| raw.to_string()),
+    }
+}
+
+fn version_key(version: &str) -> Vec<u64> {
+    version
+        .split('-')
+        .next()
+        .unwrap_or(version)
+        .split('.')
+        .map(|part| part.parse().unwrap_or(0))
+        .collect()
+}
+
+fn is_stable(loader: ModLoader, version: &str) -> bool {
+    match loader {
+        ModLoader::Forge => !(version.contains("beta") || version.contains("alpha")),
+        _ => !version.contains('-'),
     }
 }
 
@@ -67,18 +84,23 @@ pub async fn list_versions(loader: ModLoader, mc: &str) -> Result<Vec<LoaderVers
         .error_for_status()?
         .text()
         .await?;
+    Ok(versions_for(loader, mc, &xml))
+}
 
-    let mut versions: Vec<LoaderVersion> = parse_metadata_versions(&xml)
+fn versions_for(loader: ModLoader, mc: &str, xml: &str) -> Vec<LoaderVersion> {
+    let mut versions: Vec<String> = parse_metadata_versions(xml)
         .iter()
         .filter_map(|raw| match_version(loader, mc, raw))
+        .collect();
+    versions.reverse();
+    versions.sort_by(|a, b| version_key(b).cmp(&version_key(a)));
+    versions
+        .into_iter()
         .map(|version| LoaderVersion {
-            stable: !version.contains("-beta"),
+            stable: is_stable(loader, &version),
             version,
         })
-        .collect();
-
-    versions.reverse(); // metadata is ascending; show newest first
-    Ok(versions)
+        .collect()
 }
 
 async fn resolve_version(loader: ModLoader, mc: &str, requested: Option<&str>) -> Result<String> {
@@ -89,9 +111,10 @@ async fn resolve_version(loader: ModLoader, mc: &str, requested: Option<&str>) -
     }
     let versions = list_versions(loader, mc).await?;
     versions
-        .into_iter()
-        .next()
-        .map(|entry| entry.version)
+        .iter()
+        .find(|entry| entry.stable)
+        .or_else(|| versions.first())
+        .map(|entry| entry.version.clone())
         .ok_or_else(|| {
             AppError::Other(format!("no {loader:?} builds available for Minecraft {mc}"))
         })
@@ -398,5 +421,35 @@ mod tests {
     fn neoforge_match_uses_encoded_mc_version() {
         assert_eq!(match_version(ModLoader::NeoForge, "1.21.1", "21.1.66"), Some("21.1.66".into()));
         assert_eq!(match_version(ModLoader::NeoForge, "1.20.1", "21.1.66"), None);
+    }
+
+    #[test]
+    fn neoforge_match_keeps_patch_versions_apart() {
+        let neo = |mc: &str, raw: &str| match_version(ModLoader::NeoForge, mc, raw).is_some();
+        assert!(neo("1.21", "21.0.167"));
+        assert!(!neo("1.21", "21.1.66"));
+        assert!(!neo("1.21.1", "21.11.48"));
+        assert!(neo("26.1", "26.1.0.19-beta"));
+        assert!(!neo("26.1", "26.1.2.130"));
+        assert!(neo("26.1.2", "26.1.2.130"));
+        assert!(!neo("26.4", "26.4.1.0-beta"));
+        assert!(neo("26.4.1", "26.4.1.0-beta"));
+    }
+
+    #[test]
+    fn versions_are_newest_first_with_stable_flags() {
+        let xml = "<version>1.21.8-58.0.3</version><version>1.21.8-58.0.0</version>\
+                   <version>1.21.8-58.1.10</version><version>1.21.8-58.1.9</version>";
+        let forge: Vec<String> = versions_for(ModLoader::Forge, "1.21.8", xml)
+            .into_iter()
+            .map(|v| v.version)
+            .collect();
+        assert_eq!(forge, ["58.1.10", "58.1.9", "58.0.3", "58.0.0"]);
+
+        let xml = "<version>26.3.0.118</version><version>26.3.0.119-beta</version>";
+        let neo = versions_for(ModLoader::NeoForge, "26.3", xml);
+        assert_eq!(neo[0].version, "26.3.0.119-beta");
+        assert!(!neo[0].stable);
+        assert!(neo[1].stable);
     }
 }

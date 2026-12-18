@@ -2,14 +2,14 @@
   import Modal from "./Modal.svelte";
   import LoaderIcon from "./LoaderIcon.svelte";
   import Icon from "./Icon.svelte";
-  import Select from "$lib/components/Select.svelte";
-  import { randomInstanceName } from "$lib/funnyNames";
-  import { t } from "$lib/i18n";
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { api } from "$lib/api";
-  import { instancesStore } from "$lib/stores/instances.svelte";
+  import Select from "#lib/components/Select.svelte";
+  import { randomInstanceName } from "#lib/funnyNames";
+  import { t } from "#lib/i18n";
+  import { settingsStore } from "#lib/stores/settings.svelte";
+  import { api } from "#lib/api";
+  import { instancesStore } from "#lib/stores/instances.svelte";
   import { openUrl } from "@tauri-apps/plugin-opener";
-  import { LINKS } from "$lib/links";
+  import { LINKS } from "#lib/links";
   import {
     MOD_LOADERS,
     SUPPORTED_LOADERS,
@@ -17,7 +17,7 @@
     type ModLoader,
     type MinecraftVersion,
     type LoaderVersion,
-  } from "$lib/types";
+  } from "#lib/types";
   import { goto } from "$app/navigation";
 
   interface Props {
@@ -176,7 +176,7 @@
 <Modal title={t("create.title")} {open} onClose={close}>
   <div class="form">
     <div class="kind-toggle" role="tablist" aria-label={t("create.instanceType")}>
-      <button
+      <button data-puzzle
         type="button"
         role="tab"
         aria-selected={kind === "client"}
@@ -186,7 +186,7 @@
       >
         <Icon name="cube" size={16} /> {t("create.client")}
       </button>
-      <button
+      <button data-puzzle
         type="button"
         role="tab"
         aria-selected={kind === "server"}
@@ -223,7 +223,7 @@
       <label class="field-label" for="ci-loader">{t("create.modLoader")}</label>
       <div class="loader-grid">
         {#each MOD_LOADERS as loaderOption}
-          <button
+          <button data-puzzle
             type="button"
             class="loader-chip"
             class:active={loader === loaderOption.value}

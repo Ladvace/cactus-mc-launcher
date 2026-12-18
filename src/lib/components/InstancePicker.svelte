@@ -1,9 +1,9 @@
 <script lang="ts">
   import InstanceIcon from "./InstanceIcon.svelte";
   import Icon from "./Icon.svelte";
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import type { Instance } from "$lib/types";
-  import { t } from "$lib/i18n";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import type { Instance } from "#lib/types";
+  import { t } from "#lib/i18n";
 
   let {
     value = $bindable(""),
@@ -101,7 +101,7 @@
   </button>
 
   {#if open && pos}
-    <div
+    <div data-puzzle="container"
       class="pop"
       style="left:{pos.left}px; top:{pos.top}px; width:{pos.width}px;"
     >

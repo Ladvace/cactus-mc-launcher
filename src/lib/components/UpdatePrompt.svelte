@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { t } from "$lib/i18n";
-  import { updater } from "$lib/stores/updater.svelte";
+  import { t } from "#lib/i18n";
+  import { updater } from "#lib/stores/updater.svelte";
   import Icon from "./Icon.svelte";
 
   // Silent check once on launch (a missing endpoint / offline just no-ops).
@@ -9,7 +9,7 @@
 </script>
 
 {#if updater.phase !== "idle" && updater.update}
-  <div class="update" role="status">
+  <div data-puzzle="container" class="update" role="status">
     {#if updater.phase === "available"}
       <div class="row">
         <Icon name="download" size={16} />

@@ -1,16 +1,16 @@
 <script lang="ts">
   import { untrack } from "svelte";
   import Icon from "./Icon.svelte";
-  import Select from "$lib/components/Select.svelte";
-  import { boardApi } from "$lib/boardApi";
-  import { boardAuth } from "$lib/stores/boardAuth.svelte";
-  import { accountsStore } from "$lib/stores/accounts.svelte";
-  import { ui } from "$lib/stores/ui.svelte";
-  import { presence } from "$lib/stores/presence.svelte";
-  import { toast } from "$lib/stores/toast.svelte";
-  import { skinFace } from "$lib/skin";
-  import { t } from "$lib/i18n";
-  import { MOD_LOADERS } from "$lib/types";
+  import Select from "#lib/components/Select.svelte";
+  import { boardApi } from "#lib/boardApi";
+  import { boardAuth } from "#lib/stores/boardAuth.svelte";
+  import { accountsStore } from "#lib/stores/accounts.svelte";
+  import { ui } from "#lib/stores/ui.svelte";
+  import { presence } from "#lib/stores/presence.svelte";
+  import { toast } from "#lib/stores/toast.svelte";
+  import { skinFace } from "#lib/skin";
+  import { t } from "#lib/i18n";
+  import { MOD_LOADERS } from "#lib/types";
 
   const online = boardApi.configured();
   const account = $derived(accountsStore.active);
@@ -68,7 +68,7 @@
     ...versionsOnline.map((version) => ({ value: version, label: version })),
   ]);
 
-  function passes(player: import("$lib/types").PresencePlayer): boolean {
+  function passes(player: import("#lib/types").PresencePlayer): boolean {
     if (filterLoader && (player.loader ?? "") !== filterLoader) return false;
     if (filterVersion && (player.mcVersion ?? "") !== filterVersion) return false;
     return true;
@@ -135,7 +135,7 @@
     <button class="link" onclick={() => boardAuth.login()}>{t("common.retry")}</button>
   </p>
 {:else}
-  <section class="me">
+  <section data-puzzle class="me">
     <label class="switch-row">
       <input
         type="checkbox"
@@ -238,8 +238,8 @@
   {/if}
 {/if}
 
-{#snippet row(player: import("$lib/types").PresencePlayer, isMe: boolean)}
-  <li class="player" class:me-row={isMe}>
+{#snippet row(player: import("#lib/types").PresencePlayer, isMe: boolean)}
+  <li data-puzzle class="player" class:me-row={isMe}>
     <img class="face" src={skinFace(player.uuid, 32)} alt={player.name} />
     <div class="body">
       <span class="name">{player.name}{#if isMe} <span class="you">{t("community.you")}</span>{/if}</span>

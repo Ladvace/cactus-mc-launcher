@@ -110,7 +110,7 @@ pub fn update_instance(
     }
 
     store.save(&app, &instance)?;
-    Ok(instance)
+    Ok(store.get(&instance.id).unwrap_or(instance))
 }
 
 #[tauri::command]
@@ -215,7 +215,7 @@ pub fn set_instance_game_dir(
     }
     instance.game_dir = custom_dir.map(|_| target.to_string_lossy().into_owned());
     store.save(&app, &instance)?;
-    Ok(instance)
+    Ok(store.get(&instance.id).unwrap_or(instance))
 }
 
 fn move_tree(old: &std::path::Path, target: &std::path::Path) -> Result<()> {

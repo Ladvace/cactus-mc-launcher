@@ -2,14 +2,14 @@
   import Modal from "./Modal.svelte";
   import Icon from "./Icon.svelte";
   import SkinPanel from "./SkinPanel.svelte";
-  import { accountsStore } from "$lib/stores/accounts.svelte";
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { skinFace } from "$lib/skin";
-  import { copyText } from "$lib/clipboard";
+  import { accountsStore } from "#lib/stores/accounts.svelte";
+  import { settingsStore } from "#lib/stores/settings.svelte";
+  import { skinFace } from "#lib/skin";
+  import { copyText } from "#lib/clipboard";
   import { openUrl } from "@tauri-apps/plugin-opener";
   import { goto } from "$app/navigation";
-  import { tooltip } from "$lib/tooltip";
-  import { t } from "$lib/i18n";
+  import { tooltip } from "#lib/tooltip";
+  import { t } from "#lib/i18n";
 
   interface Props {
     open: boolean;

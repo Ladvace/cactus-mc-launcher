@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { CHANGELOG, renderInline } from "$lib/changelog";
-  import { t } from "$lib/i18n";
+  import { CHANGELOG, renderInline } from "#lib/changelog";
+  import { t } from "#lib/i18n";
   import Modal from "./Modal.svelte";
 
   interface Props {

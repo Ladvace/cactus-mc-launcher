@@ -1,5 +1,5 @@
-import { readJson, writeJson } from "$lib/storage";
-import { FEATURED_SERVERS, type FeaturedServer } from "$lib/servers";
+import { readJson, writeJson } from "#lib/storage";
+import { FEATURED_SERVERS, type FeaturedServer } from "#lib/servers";
 
 const KEY = "cactus:servers";
 

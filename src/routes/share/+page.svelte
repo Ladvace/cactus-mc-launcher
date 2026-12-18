@@ -1,17 +1,17 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
-  import Icon from "$lib/components/Icon.svelte";
-  import BoardView from "$lib/components/BoardView.svelte";
-  import PresencePanel from "$lib/components/PresencePanel.svelte";
-  import FriendsList from "$lib/components/FriendsList.svelte";
-  import { boardApi } from "$lib/boardApi";
-  import { boardAuth } from "$lib/stores/boardAuth.svelte";
-  import { followedBoards } from "$lib/stores/followedBoards.svelte";
-  import { recordImport } from "$lib/importedFrom";
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import { toast } from "$lib/stores/toast.svelte";
-  import { t } from "$lib/i18n";
-  import type { BoardCard, ImportResult } from "$lib/types";
+  import Icon from "#lib/components/Icon.svelte";
+  import BoardView from "#lib/components/BoardView.svelte";
+  import PresencePanel from "#lib/components/PresencePanel.svelte";
+  import FriendsList from "#lib/components/FriendsList.svelte";
+  import { boardApi } from "#lib/boardApi";
+  import { boardAuth } from "#lib/stores/boardAuth.svelte";
+  import { followedBoards } from "#lib/stores/followedBoards.svelte";
+  import { recordImport } from "#lib/importedFrom";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import { toast } from "#lib/stores/toast.svelte";
+  import { t } from "#lib/i18n";
+  import type { BoardCard, ImportResult } from "#lib/types";
 
   const online = boardApi.configured();
 
@@ -100,15 +100,15 @@
   </header>
 
   <div class="tabbar">
-    <button class="tab" class:on={active === "discover"} onclick={() => (active = "discover")}>
+    <button data-puzzle class="tab" class:on={active === "discover"} onclick={() => (active = "discover")}>
       {t("community.discover")}
     </button>
     {#each tabs as handle (handle)}
-      <button class="tab" class:on={active === handle} onclick={() => (active = handle)}>
+      <button data-puzzle class="tab" class:on={active === handle} onclick={() => (active = handle)}>
         @{handle}
       </button>
     {/each}
-    <button
+    <button data-puzzle
       class="tab play"
       class:on={active === "play"}
       onclick={() => (active = "play")}
@@ -124,7 +124,7 @@
     <BoardView handle={active} />
   {:else}
     {#if online}
-      <div class="search">
+      <div data-puzzle="field" class="search">
         <Icon name="search" size={16} />
         <input placeholder={t("community.searchPlaceholder")} bind:value={query} />
         {#if searching}<span class="mini-spin"></span>{/if}
@@ -133,7 +133,7 @@
         <ul class="results">
           {#each results as board (board.handle)}
             <li>
-              <button class="bcard" onclick={() => (active = board.handle)}>
+              <button data-puzzle="card" class="bcard" onclick={() => (active = board.handle)}>
                 <span class="kind">{board.kind}</span>
                 <span class="bbody">
                   <span class="name">{board.displayName}</span>
@@ -148,7 +148,7 @@
       <p class="offline"><Icon name="globe" size={13} /> {t("community.discoveryOffline")}</p>
     {/if}
 
-    <section class="share-card">
+    <section data-puzzle="container" class="share-card">
       <h3>{t("community.shareInstance")}</h3>
       {#if result}
         <div class="result">
@@ -198,8 +198,8 @@
   .tabbar {
     display: flex;
     gap: 4px;
-    border-bottom: 2px solid var(--border-subtle);
-    margin-bottom: 18px;
+    margin: -6px -6px 12px;
+    padding: 6px;
     overflow-x: auto;
     overflow-y: hidden;
   }
@@ -207,19 +207,22 @@
     padding: 8px 14px;
     background: transparent;
     border: none;
-    border-bottom: 3px solid transparent;
     color: var(--text-secondary);
     font-family: var(--font-pixel);
     font-size: 13px;
     white-space: nowrap;
-    margin-bottom: -2px;
+    --pz-fill: var(--bg-input);
+    --pz-edge: var(--border);
+    --pz-edge-w: 2px;
   }
   .tab:hover {
     color: var(--text);
+    --pz-fill: var(--bg-hover);
   }
   .tab.on {
     color: var(--accent);
-    border-bottom-color: var(--accent);
+    --pz-fill: color-mix(in srgb, var(--accent) 14%, var(--bg-input));
+    --pz-edge: var(--accent);
   }
   .tab.play {
     margin-left: auto;
@@ -227,7 +230,8 @@
     align-items: center;
     gap: 6px;
     color: var(--accent-contrast);
-    background: var(--accent);
+    --pz-fill: var(--accent);
+    --pz-edge: color-mix(in srgb, var(--accent) 55%, #000);
     border-bottom-color: transparent;
     align-self: center;
     margin-bottom: 0;
@@ -237,12 +241,11 @@
   }
   .tab.play:hover {
     color: var(--accent-contrast);
-    background: var(--accent-hover);
+    --pz-fill: var(--accent-hover);
   }
   .tab.play.on {
     color: var(--accent-contrast);
     border-bottom-color: transparent;
-    box-shadow: 0 0 0 2px var(--accent-soft);
   }
   .search {
     display: flex;

@@ -1,6 +1,7 @@
 <script lang="ts">
-  import type { Instance } from "$lib/types";
-  import { LOADER_COLORS } from "$lib/themes";
+  import type { Instance } from "#lib/types";
+  import { LOADER_COLORS } from "#lib/themes";
+  import { instanceIconSrc } from "#lib/instanceIcon";
 
   interface Props {
     instance: Instance;
@@ -20,7 +21,7 @@
 
 {#if instance.icon}
   <img
-    src={instance.icon}
+    src={instanceIconSrc(instance.icon)}
     alt={instance.name}
     style="width:{size}px;height:{size}px;"
     class="icon-img"

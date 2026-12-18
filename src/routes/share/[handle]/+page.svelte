@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
   import { goto } from "$app/navigation";
-  import BoardView from "$lib/components/BoardView.svelte";
-  import { t } from "$lib/i18n";
+  import BoardView from "#lib/components/BoardView.svelte";
+  import { t } from "#lib/i18n";
 
-  const handle = $derived($page.params.handle);
+  const handle = $derived(page.params.handle);
 </script>
 
 <div class="page">

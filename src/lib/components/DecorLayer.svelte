@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { DECOR_THEMES } from "$lib/themes";
+  import { settingsStore } from "#lib/stores/settings.svelte";
+  import { DECOR_THEMES } from "#lib/themes";
 
   const theme = $derived(
     DECOR_THEMES.find((decorTheme) => decorTheme.id === (settingsStore.settings.decorTheme ?? ""))

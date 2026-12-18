@@ -175,7 +175,10 @@ pub fn extract_natives(
         let mut entry = archive
             .by_index(index)
             .map_err(|error| crate::error::AppError::Other(format!("bad zip entry: {error}")))?;
-        let name = entry.name().to_string();
+        let name = entry
+            .name()
+            .map_err(|error| crate::error::AppError::Other(format!("bad zip entry name: {error}")))?
+            .to_string();
 
         if entry.is_dir() || name.ends_with('/') {
             continue;

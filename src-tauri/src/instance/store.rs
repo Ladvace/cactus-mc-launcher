@@ -30,7 +30,18 @@ impl InstanceStore {
             match std::fs::read_to_string(&meta).and_then(|text| {
                 serde_json::from_str::<Instance>(&text).map_err(std::io::Error::other)
             }) {
-                Ok(instance) => {
+                Ok(mut instance) => {
+                    if instance.icon.as_deref().is_some_and(|icon| icon.starts_with("data:")) {
+                        match super::icon::normalize(app, &instance.id, instance.icon.take()) {
+                            Ok(icon) => {
+                                instance.icon = icon;
+                                if let Ok(json) = serde_json::to_string_pretty(&instance) {
+                                    let _ = paths::write_atomic(&meta, json.as_bytes());
+                                }
+                            }
+                            Err(error) => eprintln!("couldn't migrate the icon of {}: {error}", instance.id),
+                        }
+                    }
                     map.insert(instance.id.clone(), instance);
                 }
                 Err(error) => eprintln!("skipping unreadable instance {}: {error}", meta.display()),
@@ -85,6 +96,7 @@ impl InstanceStore {
 
         let dir = paths::instance_dir(app, &instance.id)?;
         std::fs::create_dir_all(&dir)?;
+        instance.icon = super::icon::normalize(app, &instance.id, instance.icon.take())?;
         let json = serde_json::to_string_pretty(&instance)?;
         paths::write_atomic(&dir.join("instance.json"), json.as_bytes())?;
         self.cache

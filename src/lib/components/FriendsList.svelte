@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { api } from "$lib/api";
-  import { accountsStore } from "$lib/stores/accounts.svelte";
-  import { presence } from "$lib/stores/presence.svelte";
-  import { toast } from "$lib/stores/toast.svelte";
-  import { skinFace } from "$lib/skin";
-  import { t } from "$lib/i18n";
+  import { api } from "#lib/api";
+  import { accountsStore } from "#lib/stores/accounts.svelte";
+  import { presence } from "#lib/stores/presence.svelte";
+  import { toast } from "#lib/stores/toast.svelte";
+  import { skinFace } from "#lib/skin";
+  import { t } from "#lib/i18n";
   import Icon from "./Icon.svelte";
-  import type { FriendsList, FriendsPrefs } from "$lib/types";
+  import type { FriendsList, FriendsPrefs } from "#lib/types";
 
   let data = $state<FriendsList | null>(null);
   let prefs = $state<FriendsPrefs | null>(null);
@@ -82,7 +82,7 @@
   <section class="friends">
     <div class="head">
       <h3>{t("community.friends")}</h3>
-      <button class="refresh" title={t("community.refresh")} onclick={load} disabled={loading || busy}>
+      <button data-puzzle class="refresh" title={t("community.refresh")} onclick={load} disabled={loading || busy}>
         <Icon name="refresh" size={12} />
       </button>
     </div>
@@ -117,7 +117,7 @@
         <p class="label">{t("community.requestsReceived")}</p>
         <ul class="list">
           {#each data.incoming as person (person.profileId)}
-            <li>
+            <li data-puzzle>
               <img class="face" src={skinFace(person.profileId, 30)} alt="" />
               <span class="name">{person.name}</span>
               <button class="ic accept" title={t("community.accept")} disabled={busy}
@@ -137,7 +137,7 @@
         <p class="label">{t("community.yourFriends")}</p>
         <ul class="list">
           {#each data.friends as friend (friend.profileId)}
-            <li>
+            <li data-puzzle>
               <img class="face" src={skinFace(friend.profileId, 30)} alt="" />
               <span class="name">{friend.name}</span>
               {#if isOnline(friend.profileId)}<span class="dot" title={t("community.onlineInCactus")}></span>{/if}
@@ -154,7 +154,7 @@
         <p class="label">{t("community.requestsSent")}</p>
         <ul class="list">
           {#each data.outgoing as person (person.profileId)}
-            <li>
+            <li data-puzzle>
               <img class="face" src={skinFace(person.profileId, 30)} alt="" />
               <span class="name">{person.name}</span>
               <span class="pending">{t("community.pending")}</span>

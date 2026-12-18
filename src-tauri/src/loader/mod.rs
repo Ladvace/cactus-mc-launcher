@@ -44,18 +44,16 @@ pub async fn list_versions(loader: ModLoader, mc_version: &str) -> Result<Vec<Lo
     let base = meta_base(loader)
         .ok_or_else(|| AppError::Other(format!("{loader:?} is not supported yet")))?;
     let url = format!("{base}/versions/loader/{mc_version}");
-    let entries: Vec<LoaderEntry> = crate::http::client()?
-        .get(url)
-        .send()
-        .await?
-        .error_for_status()?
-        .json()
-        .await?;
+    let response = crate::http::client()?.get(url).send().await?;
+    if response.status() == reqwest::StatusCode::NOT_FOUND {
+        return Ok(Vec::new());
+    }
+    let entries: Vec<LoaderEntry> = response.error_for_status()?.json().await?;
     Ok(entries
         .into_iter()
-        .map(|entry| LoaderVersion {
-            version: entry.loader.version,
-            stable: entry.loader.stable.unwrap_or(false),
+        .map(|entry| {
+            let stable = entry.loader.stable.unwrap_or_else(|| !entry.loader.version.contains('-'));
+            LoaderVersion { version: entry.loader.version, stable }
         })
         .collect())
 }

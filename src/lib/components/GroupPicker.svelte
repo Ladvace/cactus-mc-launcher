@@ -1,9 +1,9 @@
 <script lang="ts">
   import Modal from "./Modal.svelte";
   import Icon from "./Icon.svelte";
-  import { ui } from "$lib/stores/ui.svelte";
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import { t } from "$lib/i18n";
+  import { ui } from "#lib/stores/ui.svelte";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import { t } from "#lib/i18n";
 
   const inst = $derived(ui.groupFor);
 

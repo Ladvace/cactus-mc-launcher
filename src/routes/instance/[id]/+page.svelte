@@ -1,35 +1,35 @@
 <script lang="ts">
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
   import { goto } from "$app/navigation";
-  import { formatDate } from "$lib/time";
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import { launchStore } from "$lib/stores/launch.svelte";
-  import { ui } from "$lib/stores/ui.svelte";
-  import { toPct } from "$lib/stores/install.svelte";
-  import { api } from "$lib/api";
-  import { toast } from "$lib/stores/toast.svelte";
+  import { formatDate } from "#lib/time";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import { launchStore } from "#lib/stores/launch.svelte";
+  import { ui } from "#lib/stores/ui.svelte";
+  import { toPct } from "#lib/stores/install.svelte";
+  import { api } from "#lib/api";
+  import { toast } from "#lib/stores/toast.svelte";
   import {
     MOD_LOADERS,
     type ContentItem,
     type ContentUpdate,
     type RestorePoint,
     type Source,
-  } from "$lib/types";
-  import Icon from "$lib/components/Icon.svelte";
-  import InstanceIcon from "$lib/components/InstanceIcon.svelte";
-  import Modal from "$lib/components/Modal.svelte";
-  import ServerProperties from "$lib/components/ServerProperties.svelte";
-  import ServerAddress from "$lib/components/ServerAddress.svelte";
-  import ServerShare from "$lib/components/ServerShare.svelte";
-  import PlayersList from "$lib/components/PlayersList.svelte";
-  import WorldsList from "$lib/components/WorldsList.svelte";
-  import InstanceJavaSettings from "$lib/components/InstanceJavaSettings.svelte";
-  import TuneupModal from "$lib/components/TuneupModal.svelte";
-  import ProgressBar from "$lib/components/ProgressBar.svelte";
-  import { pickFolder } from "$lib/dialog";
-  import { tooltip } from "$lib/tooltip";
-  import { revealPath } from "$lib/reveal";
-  import { t, type MessageKey } from "$lib/i18n";
+  } from "#lib/types";
+  import Icon from "#lib/components/Icon.svelte";
+  import InstanceIcon from "#lib/components/InstanceIcon.svelte";
+  import Modal from "#lib/components/Modal.svelte";
+  import ServerProperties from "#lib/components/ServerProperties.svelte";
+  import ServerAddress from "#lib/components/ServerAddress.svelte";
+  import ServerShare from "#lib/components/ServerShare.svelte";
+  import PlayersList from "#lib/components/PlayersList.svelte";
+  import WorldsList from "#lib/components/WorldsList.svelte";
+  import InstanceJavaSettings from "#lib/components/InstanceJavaSettings.svelte";
+  import TuneupModal from "#lib/components/TuneupModal.svelte";
+  import ProgressBar from "#lib/components/ProgressBar.svelte";
+  import { pickFolder } from "#lib/dialog";
+  import { tooltip } from "#lib/tooltip";
+  import { revealPath } from "#lib/reveal";
+  import { t, type MessageKey } from "#lib/i18n";
 
   function tabLabel(tab: string): string {
     const map: Record<string, string> = {
@@ -45,7 +45,7 @@
     return map[tab] ?? tab;
   }
 
-  const id = $derived($page.params.id ?? "");
+  const id = $derived(page.params.id ?? "");
   const instance = $derived(instancesStore.get(id));
   const isVanilla = $derived(instance?.loader === "vanilla");
 
@@ -517,7 +517,7 @@
     <div class="tabs">
       <div class="col tabs-inner">
         {#each tabs as tab}
-          <button
+          <button data-puzzle
             class="tab"
             class:active={activeTab === tab}
             onclick={() => (activeTab = tab)}
@@ -531,7 +531,7 @@
     <div class="tab-body">
       {#if activeTab === "Settings"}
         <div class="settings-tab">
-          <section class="card-block">
+          <section data-puzzle="container" class="card-block">
             <h3>{t("instance.instanceHeading")}</h3>
             <div class="row">
               <span>{t("instance.name")}</span>
@@ -555,7 +555,7 @@
 
           <InstanceJavaSettings {instance} {isServer} />
 
-          <section class="card-block">
+          <section data-puzzle="container" class="card-block">
             <h3>{t("instance.storage")}</h3>
             <div class="row col">
               <span>{t("instance.gameFolder")} <small class="muted">{t("instance.gameFolderHint")}</small></span>
@@ -588,7 +588,7 @@
             {/if}
           </section>
 
-          <section class="card-block danger-zone">
+          <section data-puzzle="container" class="card-block danger-zone">
             <h3>{t("instance.dangerZone")}</h3>
             <div class="row">
               <span>{t("instance.deleteDescription")}</span>
@@ -639,7 +639,7 @@
           </div>
 
           {#if showRestore}
-            <div class="restore-panel">
+            <div data-puzzle="container" class="restore-panel">
               <div class="restore-panel-head">
                 <span class="muted">{t("content.restorePointsHint")}</span>
                 <button class="btn ghost sm" onclick={createManualRestorePoint}>
@@ -681,7 +681,7 @@
           {#if contentLoading}
             <div class="content-list">
               {#each Array(4) as _, index (index)}
-                <div class="content-row">
+                <div data-puzzle class="content-row">
                   <span class="skeleton" style="width:36px;height:36px"></span>
                   <div class="content-info">
                     <span
@@ -729,7 +729,7 @@
             {/if}
             <div class="content-list">
               {#each filteredContent as item (item.versionId)}
-                <div class="content-row" class:disabled={!item.enabled}>
+                <div data-puzzle class="content-row" class:disabled={!item.enabled}>
                   {#if item.iconUrl}
                     <img class="content-icon" src={item.iconUrl} alt={item.title} />
                   {:else}
@@ -974,29 +974,31 @@
   }
   .tabs {
     padding: 0 32px;
-    border-bottom: 1px solid var(--border-subtle);
   }
   .tabs-inner {
     display: flex;
-    gap: 2px;
+    gap: 4px;
   }
   .tab {
     padding: 12px 14px;
     background: transparent;
     border: none;
-    border-bottom: 3px solid transparent;
     color: var(--text-secondary);
     font-family: var(--font-pixel);
     font-size: 14px;
     font-weight: 500;
-    margin-bottom: -1px;
+    --pz-fill: var(--bg-input);
+    --pz-edge: var(--border);
+    --pz-edge-w: 2px;
   }
   .tab:hover {
     color: var(--text);
+    --pz-fill: var(--bg-hover);
   }
   .tab.active {
     color: var(--accent);
-    border-bottom-color: var(--accent);
+    --pz-fill: color-mix(in srgb, var(--accent) 14%, var(--bg-input));
+    --pz-edge: var(--accent);
   }
   .tab-body {
     padding: 28px 32px;

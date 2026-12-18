@@ -1,5 +1,5 @@
-import { api } from "$lib/api";
-import type { CreateInstance, Instance, UpdateInstance } from "$lib/types";
+import { api } from "#lib/api";
+import type { CreateInstance, Instance, UpdateInstance } from "#lib/types";
 
 class InstancesStore {
   instances = $state<Instance[]>([]);

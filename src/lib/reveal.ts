@@ -1,5 +1,5 @@
 import { revealItemInDir } from "@tauri-apps/plugin-opener";
-import { showError } from "$lib/stores/toast.svelte";
+import { showError } from "#lib/stores/toast.svelte";
 
 export async function revealPath(path: string, opts: { silent?: boolean } = {}): Promise<void> {
   try {

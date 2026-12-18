@@ -1,12 +1,12 @@
 <script lang="ts">
   import Icon from "./Icon.svelte";
-  import { api } from "$lib/api";
-  import { toast } from "$lib/stores/toast.svelte";
-  import { revealPath } from "$lib/reveal";
-  import { formatBytes } from "$lib/format";
-  import { timeAgo } from "$lib/time";
-  import { t } from "$lib/i18n";
-  import type { WorldInfo } from "$lib/types";
+  import { api } from "#lib/api";
+  import { toast } from "#lib/stores/toast.svelte";
+  import { revealPath } from "#lib/reveal";
+  import { formatBytes } from "#lib/format";
+  import { timeAgo } from "#lib/time";
+  import { t } from "#lib/i18n";
+  import type { WorldInfo } from "#lib/types";
 
   let { id, running = false }: { id: string; running?: boolean } = $props();
 
@@ -88,7 +88,7 @@
   {:else}
     <ul class="list">
       {#each worlds as world (world.folder)}
-        <li class="world">
+        <li data-puzzle class="world">
           <div class="info">
             <div class="name-row">
               <span class="name" title={world.folder}>{world.name}</span>

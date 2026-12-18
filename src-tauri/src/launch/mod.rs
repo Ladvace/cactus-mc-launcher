@@ -121,7 +121,7 @@ pub struct ProgressEvent {
 #[serde(rename_all = "camelCase")]
 pub struct LogEvent {
     pub instance_id: String,
-    pub line: String,
+    pub lines: Vec<String>,
 }
 
 fn emit_status(app: &AppHandle, id: &str, state: &str, message: Option<String>) {

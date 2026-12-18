@@ -1,4 +1,4 @@
-<div class="card">
+<div data-puzzle class="card">
   <div class="art"><span class="skeleton icon"></span></div>
   <div class="meta">
     <span class="skeleton" style="width:72%;height:14px"></span>

@@ -2,14 +2,14 @@
   import { onMount } from "svelte";
   import { fade } from "svelte/transition";
   import { openUrl } from "@tauri-apps/plugin-opener";
-  import { api } from "$lib/api";
-  import { t } from "$lib/i18n";
-  import { formatDate } from "$lib/time";
-  import { cssUrl } from "$lib/background";
-  import { settingsStore } from "$lib/stores/settings.svelte";
+  import { api } from "#lib/api";
+  import { t } from "#lib/i18n";
+  import { formatDate } from "#lib/time";
+  import { cssUrl } from "#lib/background";
+  import { settingsStore } from "#lib/stores/settings.svelte";
   import Icon from "./Icon.svelte";
-  import { tooltip } from "$lib/tooltip";
-  import type { NewsItem } from "$lib/types";
+  import { tooltip } from "#lib/tooltip";
+  import type { NewsItem } from "#lib/types";
 
   let items = $state<NewsItem[]>([]);
   let loading = $state(true);
@@ -74,24 +74,24 @@
       <h2>{t("news.title")}</h2>
       <div class="head-actions">
         {#if pages.length > 1}
-          <button class="nav" use:tooltip={t("news.previous")} onclick={() => go(-1)}>
+          <button data-puzzle class="nav" use:tooltip={t("news.previous")} onclick={() => go(-1)}>
             <Icon name="chevron-left" size={14} />
           </button>
-          <button class="nav" use:tooltip={t("news.next")} onclick={() => go(1)}>
+          <button data-puzzle class="nav" use:tooltip={t("news.next")} onclick={() => go(1)}>
             <Icon name="chevron-right" size={14} />
           </button>
         {/if}
-        <button
+        <button data-puzzle
           class="nav"
           use:tooltip={single ? t("news.layoutSingle") : t("news.layoutMulti")}
           onclick={toggleLayout}
         >
           <Icon name={single ? "grid" : "expand"} size={14} />
         </button>
-        <button class="nav" use:tooltip={t("news.refresh")} onclick={() => load(true)} disabled={loading}>
+        <button data-puzzle class="nav" use:tooltip={t("news.refresh")} onclick={() => load(true)} disabled={loading}>
           <Icon name="refresh" size={13} />
         </button>
-        <button class="nav" use:tooltip={t("news.hide")} onclick={hide}>
+        <button data-puzzle class="nav" use:tooltip={t("news.hide")} onclick={hide}>
           <Icon name="close" size={14} />
         </button>
       </div>
@@ -102,7 +102,7 @@
         <div class="feature skeleton"><div class="sk-img"></div></div>
         <div class="col">
           {#each Array(2) as _, i (i)}
-            <div class="mini skeleton">
+            <div data-puzzle class="mini skeleton">
               <div class="sk-thumb"></div>
               <div class="sk-lines"><span class="sk-line"></span><span class="sk-line short"></span></div>
             </div>
@@ -133,7 +133,7 @@
           {#if !single}
           <div class="col">
             {#each minis as item (item.id)}
-              <button class="mini" class:link={!!item.link} onclick={() => open(item)}>
+              <button data-puzzle="card" class="mini" class:link={!!item.link} onclick={() => open(item)}>
                 {#if item.image}
                   <div class="mini-thumb" style="background-image:{cssUrl(item.image)}"></div>
                 {:else}

@@ -1,13 +1,13 @@
 <script lang="ts">
   import Icon from "./Icon.svelte";
-  import { api } from "$lib/api";
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { copyText } from "$lib/clipboard";
+  import { api } from "#lib/api";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import { settingsStore } from "#lib/stores/settings.svelte";
+  import { copyText } from "#lib/clipboard";
   import { openUrl } from "@tauri-apps/plugin-opener";
-  import { LINKS } from "$lib/links";
-  import { DEFAULT_PORT, parseServerPort } from "$lib/serverAddress";
-  import { t } from "$lib/i18n";
+  import { LINKS } from "#lib/links";
+  import { DEFAULT_PORT, parseServerPort } from "#lib/serverAddress";
+  import { t } from "#lib/i18n";
 
   let { id }: { id: string } = $props();
 
@@ -83,7 +83,7 @@
   <span class="label"><Icon name="globe" size={13} /> {t("server.shareOnline")}</span>
 
   {#if address}
-    <button class="chip" title={t("server.copy")} onclick={() => copyText(address)}>
+    <button data-puzzle class="chip" title={t("server.copy")} onclick={() => copyText(address)}>
       <span class="host">{address}</span>
       <span class="tag">{t("server.tagInternet")}</span>
       <Icon name="copy" size={13} />

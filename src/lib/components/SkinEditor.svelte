@@ -1,10 +1,10 @@
 <script lang="ts">
   import Modal from "./Modal.svelte";
   import Icon from "./Icon.svelte";
-  import { api } from "$lib/api";
-  import { skinCache } from "$lib/stores/skins.svelte";
-  import { toast } from "$lib/stores/toast.svelte";
-  import { t, type MessageKey } from "$lib/i18n";
+  import { api } from "#lib/api";
+  import { skinCache } from "#lib/stores/skins.svelte";
+  import { toast } from "#lib/stores/toast.svelte";
+  import { t, type MessageKey } from "#lib/i18n";
 
   interface Props {
     open: boolean;

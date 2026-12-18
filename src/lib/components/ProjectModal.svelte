@@ -2,17 +2,17 @@
   import Modal from "./Modal.svelte";
   import Icon from "./Icon.svelte";
   import InstancePicker from "./InstancePicker.svelte";
-  import { api } from "$lib/api";
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import { ui } from "$lib/stores/ui.svelte";
-  import { installStore, toPct } from "$lib/stores/install.svelte";
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { formatCount } from "$lib/format";
-  import { t } from "$lib/i18n";
+  import { api } from "#lib/api";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import { ui } from "#lib/stores/ui.svelte";
+  import { installStore, toPct } from "#lib/stores/install.svelte";
+  import { settingsStore } from "#lib/stores/settings.svelte";
+  import { formatCount } from "#lib/format";
+  import { t } from "#lib/i18n";
   import { goto } from "$app/navigation";
   import { listen } from "@tauri-apps/api/event";
   import { openUrl } from "@tauri-apps/plugin-opener";
-  import type { SearchHit, ModrinthVersion, ContentItem, Source } from "$lib/types";
+  import type { SearchHit, ModrinthVersion, ContentItem, Source } from "#lib/types";
 
   async function openLink(url: string) {
     try {

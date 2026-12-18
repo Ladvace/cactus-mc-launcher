@@ -1,4 +1,4 @@
-import { settingsStore } from "$lib/stores/settings.svelte";
+import { settingsStore } from "#lib/stores/settings.svelte";
 
 /// Format a date per the user's `dateFormat` setting. Reads the setting so it's
 /// reactive when called from a component's template/derived. Returns "" for

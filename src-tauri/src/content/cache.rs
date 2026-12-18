@@ -161,7 +161,14 @@ async fn stream_to_file(
 fn file_sha1(path: &Path) -> Option<String> {
     let mut file = std::fs::File::open(path).ok()?;
     let mut hasher = Sha1::new();
-    std::io::copy(&mut file, &mut hasher).ok()?;
+    let mut buffer = [0u8; 64 * 1024];
+    loop {
+        let read = std::io::Read::read(&mut file, &mut buffer).ok()?;
+        if read == 0 {
+            break;
+        }
+        hasher.update(&buffer[..read]);
+    }
     Some(hex::encode(hasher.finalize()))
 }
 
@@ -205,7 +212,10 @@ where
 {
     let total = tasks.len();
     let mut done = 0;
-    on_progress(done, total);
+    let mut throttle = crate::launch::download::ProgressThrottle::new();
+    if throttle.ready(done, total) {
+        on_progress(done, total);
+    }
 
     let mut stream = stream::iter(tasks)
         .map(|task| {
@@ -220,7 +230,9 @@ where
     while let Some(result) = stream.next().await {
         result?;
         done += 1;
-        on_progress(done, total);
+        if throttle.ready(done, total) {
+            on_progress(done, total);
+        }
     }
     Ok(())
 }

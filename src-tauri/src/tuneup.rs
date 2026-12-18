@@ -66,11 +66,15 @@ pub struct SelectedMod {
 }
 
 pub fn detect_specs() -> HostSpecs {
-    let mut sys = sysinfo::System::new();
-    sys.refresh_memory();
+    let total_memory = sysinfo::System::new()
+        .map(|mut sys| {
+            sys.refresh_memory();
+            sys.total_memory()
+        })
+        .unwrap_or(0);
     HostSpecs {
         // sysinfo reports bytes.
-        total_ram_mb: sys.total_memory() / 1024 / 1024,
+        total_ram_mb: total_memory / 1024 / 1024,
         cpu_cores: std::thread::available_parallelism()
             .map(|n| n.get() as u32)
             .unwrap_or(1),

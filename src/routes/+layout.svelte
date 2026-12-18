@@ -1,35 +1,36 @@
 <script lang="ts">
+  import { installPuzzles } from "#lib/puzzle";
   import "../app.css";
   import "@hackernoon/pixel-icon-library/fonts/iconfont.css";
-  import Dock from "$lib/components/Dock.svelte";
-  import CreateInstanceModal from "$lib/components/CreateInstanceModal.svelte";
-  import AccountModal from "$lib/components/AccountModal.svelte";
-  import InstanceContextMenu from "$lib/components/InstanceContextMenu.svelte";
-  import StickerPicker from "$lib/components/StickerPicker.svelte";
-  import GroupPicker from "$lib/components/GroupPicker.svelte";
-  import FolderOverlay from "$lib/components/FolderOverlay.svelte";
-  import DecorLayer from "$lib/components/DecorLayer.svelte";
-  import ReactiveGrid from "$lib/components/ReactiveGrid.svelte";
-  import NoiseGrid from "$lib/components/NoiseGrid.svelte";
-  import Toaster from "$lib/components/Toaster.svelte";
-  import UpdatePrompt from "$lib/components/UpdatePrompt.svelte";
-  import CommandPalette from "$lib/components/CommandPalette.svelte";
-  import ChangelogModal from "$lib/components/ChangelogModal.svelte";
-  import CraftingTable from "$lib/components/CraftingTable.svelte";
-  import Onboarding from "$lib/components/Onboarding.svelte";
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { launchStore } from "$lib/stores/launch.svelte";
-  import { installStore } from "$lib/stores/install.svelte";
-  import { accountsStore } from "$lib/stores/accounts.svelte";
-  import { initBoardApi } from "$lib/boardApi";
-  import { ui } from "$lib/stores/ui.svelte";
-  import { currentLocale, RTL_LOCALES } from "$lib/i18n";
+  import Dock from "#lib/components/Dock.svelte";
+  import CreateInstanceModal from "#lib/components/CreateInstanceModal.svelte";
+  import AccountModal from "#lib/components/AccountModal.svelte";
+  import InstanceContextMenu from "#lib/components/InstanceContextMenu.svelte";
+  import StickerPicker from "#lib/components/StickerPicker.svelte";
+  import GroupPicker from "#lib/components/GroupPicker.svelte";
+  import FolderOverlay from "#lib/components/FolderOverlay.svelte";
+  import DecorLayer from "#lib/components/DecorLayer.svelte";
+  import ReactiveGrid from "#lib/components/ReactiveGrid.svelte";
+  import NoiseGrid from "#lib/components/NoiseGrid.svelte";
+  import Toaster from "#lib/components/Toaster.svelte";
+  import UpdatePrompt from "#lib/components/UpdatePrompt.svelte";
+  import CommandPalette from "#lib/components/CommandPalette.svelte";
+  import ChangelogModal from "#lib/components/ChangelogModal.svelte";
+  import CraftingTable from "#lib/components/CraftingTable.svelte";
+  import Onboarding from "#lib/components/Onboarding.svelte";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import { settingsStore } from "#lib/stores/settings.svelte";
+  import { launchStore } from "#lib/stores/launch.svelte";
+  import { installStore } from "#lib/stores/install.svelte";
+  import { accountsStore } from "#lib/stores/accounts.svelte";
+  import { initBoardApi } from "#lib/boardApi";
+  import { ui } from "#lib/stores/ui.svelte";
+  import { currentLocale, RTL_LOCALES } from "#lib/i18n";
   import { getCurrentWebview } from "@tauri-apps/api/webview";
   import { invoke } from "@tauri-apps/api/core";
-  import { backgroundCss, animClass } from "$lib/background";
-  import { readJson } from "$lib/storage";
-  import { playClick } from "$lib/sound";
+  import { backgroundCss, animClass } from "#lib/background";
+  import { readJson } from "#lib/storage";
+  import { playClick } from "#lib/sound";
   import type { Snippet } from "svelte";
 
   let { children }: { children: Snippet } = $props();
@@ -70,9 +71,19 @@
     root.dataset.reduceMotion = String(!!s.reduceMotion);
     root.dataset.readableFont = String(!!s.readableFont);
     root.dataset.highContrast = String(!!s.highContrast);
-    root.dataset.reduceTransparency = String(!!s.reduceTransparency);
+    root.dataset.reduceTransparency = String(!!s.reduceTransparency || !!s.reduceMotion);
     root.dataset.focus = String(!!s.alwaysShowFocus);
     root.dataset.accent = s.accent || "";
+  });
+
+  $effect(() => installPuzzles());
+
+  $effect(() => {
+    const root = document.documentElement;
+    const sync = () => (root.dataset.windowHidden = String(document.hidden));
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => document.removeEventListener("visibilitychange", sync);
   });
 
   $effect(() => {
@@ -206,9 +217,11 @@
     inset: 0;
     z-index: 0;
     pointer-events: none;
+    overflow: hidden;
   }
   .content {
     position: relative;
+    isolation: isolate;
     height: 100vh;
     width: 100%;
     overflow-y: auto;

@@ -1,4 +1,4 @@
-import { api } from "$lib/api";
+import { api } from "#lib/api";
 
 export const DEFAULT_PORT = 25565;
 

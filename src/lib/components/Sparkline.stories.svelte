@@ -1,5 +1,5 @@
 <script module>
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/sveltekit";
   import Sparkline from "./Sparkline.svelte";
 
   const { Story } = defineMeta({

@@ -1,11 +1,11 @@
 <script lang="ts">
   import ContextMenu, { type MenuItem } from "./ContextMenu.svelte";
-  import { ui } from "$lib/stores/ui.svelte";
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import { groupCovers } from "$lib/stores/groupCovers.svelte";
-  import { fileToIconDataUri } from "$lib/image";
-  import { toast } from "$lib/stores/toast.svelte";
-  import { t } from "$lib/i18n";
+  import { ui } from "#lib/stores/ui.svelte";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import { groupCovers } from "#lib/stores/groupCovers.svelte";
+  import { fileToIconDataUri } from "#lib/image";
+  import { toast } from "#lib/stores/toast.svelte";
+  import { t } from "#lib/i18n";
 
   let { onOpenFolder }: { onOpenFolder: (name: string) => void } = $props();
 

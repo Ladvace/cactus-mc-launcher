@@ -2,15 +2,15 @@
   import { goto } from "$app/navigation";
   import { openUrl } from "@tauri-apps/plugin-opener";
   import Icon from "./Icon.svelte";
-  import { boardApi } from "$lib/boardApi";
-  import { followedBoards } from "$lib/stores/followedBoards.svelte";
-  import { recordImport } from "$lib/importedFrom";
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import { toast } from "$lib/stores/toast.svelte";
-  import { timeAgo } from "$lib/time";
-  import { t } from "$lib/i18n";
+  import { boardApi } from "#lib/boardApi";
+  import { followedBoards } from "#lib/stores/followedBoards.svelte";
+  import { recordImport } from "#lib/importedFrom";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import { toast } from "#lib/stores/toast.svelte";
+  import { timeAgo } from "#lib/time";
+  import { t } from "#lib/i18n";
   import ServerWeather from "./ServerWeather.svelte";
-  import type { Board } from "$lib/types";
+  import type { Board } from "#lib/types";
 
   let { handle }: { handle: string } = $props();
 
@@ -67,7 +67,7 @@
 {:else if error}
   <p class="err">{error}</p>
 {:else if board}
-  <header class="board-head kind-{board.kind}">
+  <header data-puzzle="container" class="board-head kind-{board.kind}">
     <div class="head-main">
       <span class="kind">{board.kind}</span>
       <h2>{board.displayName}</h2>
@@ -98,7 +98,7 @@
       <Icon name="globe" size={16} />
       <code>{board.serverAddress}</code>
     </div>
-    <div class="weather-strip">
+    <div data-puzzle class="weather-strip">
       <ServerWeather address={board.serverAddress} />
     </div>
   {/if}
@@ -107,7 +107,7 @@
     <section class="messages">
       <h3>{t("community.announcements")}</h3>
       {#each board.messages as message (message.id)}
-        <div class="msg">
+        <div data-puzzle class="msg">
           <p>{message.body}</p>
           <span class="when">{timeAgo(message.createdAt)}</span>
         </div>
@@ -122,7 +122,7 @@
     {:else}
       <div class="grid">
         {#each board.instances as inst (inst.id)}
-          <div class="inst">
+          <div data-puzzle class="inst">
             <div class="inst-body">
               <span class="name">{inst.name}</span>
               <span class="sub">{inst.modLoader ?? "vanilla"} · {inst.mcVersion ?? "?"}</span>

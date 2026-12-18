@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { api } from "$lib/api";
-  import { t } from "$lib/i18n";
-  import { formatDate } from "$lib/time";
-  import Icon from "$lib/components/Icon.svelte";
-  import Select from "$lib/components/Select.svelte";
-  import type { AchievementsPayload, AdvancementView } from "$lib/types";
+  import { api } from "#lib/api";
+  import { t } from "#lib/i18n";
+  import { formatDate } from "#lib/time";
+  import Icon from "#lib/components/Icon.svelte";
+  import Select from "#lib/components/Select.svelte";
+  import type { AchievementsPayload, AdvancementView } from "#lib/types";
 
   let data = $state<AchievementsPayload | null>(null);
   let loading = $state(true);
@@ -117,7 +117,7 @@
     <div class="state err">{t("achievements.loadError", { error })}</div>
   {:else if data}
     {#if !data.hasData}
-      <div class="banner">
+      <div data-puzzle="container" class="banner">
         <Icon name="trophy" size={18} />
         <div class="banner-text">
           <strong>{t("achievements.noWorldData")}</strong>
@@ -125,7 +125,7 @@
         </div>
       </div>
     {/if}
-    <section class="hero">
+    <section data-puzzle="container" class="hero">
       <div class="hero-ring" style="--pct:{data.completion.percent}">
         <span class="hero-pct">{data.completion.percent}%</span>
         <span class="hero-cap">{t("achievements.complete")}</span>
@@ -155,8 +155,8 @@
     </section>
 
     <nav class="tabs">
-      <button class:active={tab === "achievements"} onclick={() => (tab = "achievements")}>{t("achievements.title")}</button>
-      <button class:active={tab === "stats"} onclick={() => (tab = "stats")}>{t("achievements.tabLifetimeStats")}</button>
+      <button data-puzzle class:active={tab === "achievements"} onclick={() => (tab = "achievements")}>{t("achievements.title")}</button>
+      <button data-puzzle class:active={tab === "stats"} onclick={() => (tab = "stats")}>{t("achievements.tabLifetimeStats")}</button>
     </nav>
 
     {#if tab === "achievements"}
@@ -164,7 +164,7 @@
         <h2>{t("achievements.cactusChallenges")} <span class="badge">{t("achievements.launcherExclusive")}</span></h2>
         <div class="custom-grid">
           {#each data.custom as c (c.id)}
-            <div class="custom-tile" class:locked={!c.earned}>
+            <div data-puzzle class="custom-tile" class:locked={!c.earned}>
               <div class="custom-ic"><Icon name={c.icon} size={20} /></div>
               <div class="custom-body">
                 <div class="custom-name">
@@ -198,7 +198,7 @@
 
         <div class="adv-grid">
           {#each visibleAdvancements as a (a.id)}
-            <div class="adv-tile" class:locked={!a.done} title={a.name}>
+            <div data-puzzle class="adv-tile" class:locked={!a.done} title={a.name}>
               <div class="adv-ic"><Icon name={CATEGORY_ICON[a.category] ?? "trophy"} size={18} /></div>
               <div class="adv-body">
                 <div class="adv-name">{displayName(a)}</div>
@@ -217,14 +217,14 @@
     {:else}
       <section class="block">
         <div class="stat-grid">
-          <div class="stat"><span class="v">{fmtHours(data.stats.playTimeTicks)}</span><span class="k">{t("achievements.playtime")}</span></div>
-          <div class="stat"><span class="v">{fmtNumber(data.stats.blocksMined)}</span><span class="k">{t("achievements.blocksMined")}</span></div>
-          <div class="stat"><span class="v">{fmtNumber(data.stats.mobsKilled)}</span><span class="k">{t("achievements.mobsKilled")}</span></div>
-          <div class="stat"><span class="v">{fmtNumber(data.stats.deaths)}</span><span class="k">{t("achievements.deaths")}</span></div>
-          <div class="stat"><span class="v">{fmtDistance(data.stats.distanceCm)}</span><span class="k">{t("achievements.distanceTraveled")}</span></div>
-          <div class="stat"><span class="v">{fmtNumber(data.stats.jumps)}</span><span class="k">{t("achievements.jumps")}</span></div>
-          <div class="stat"><span class="v">{fmtNumber(data.stats.itemsPickedUp)}</span><span class="k">{t("achievements.itemsPickedUp")}</span></div>
-          <div class="stat"><span class="v">{fmtNumber(data.stats.timesSlept)}</span><span class="k">{t("achievements.nightsSlept")}</span></div>
+          <div data-puzzle class="stat"><span class="v">{fmtHours(data.stats.playTimeTicks)}</span><span class="k">{t("achievements.playtime")}</span></div>
+          <div data-puzzle class="stat"><span class="v">{fmtNumber(data.stats.blocksMined)}</span><span class="k">{t("achievements.blocksMined")}</span></div>
+          <div data-puzzle class="stat"><span class="v">{fmtNumber(data.stats.mobsKilled)}</span><span class="k">{t("achievements.mobsKilled")}</span></div>
+          <div data-puzzle class="stat"><span class="v">{fmtNumber(data.stats.deaths)}</span><span class="k">{t("achievements.deaths")}</span></div>
+          <div data-puzzle class="stat"><span class="v">{fmtDistance(data.stats.distanceCm)}</span><span class="k">{t("achievements.distanceTraveled")}</span></div>
+          <div data-puzzle class="stat"><span class="v">{fmtNumber(data.stats.jumps)}</span><span class="k">{t("achievements.jumps")}</span></div>
+          <div data-puzzle class="stat"><span class="v">{fmtNumber(data.stats.itemsPickedUp)}</span><span class="k">{t("achievements.itemsPickedUp")}</span></div>
+          <div data-puzzle class="stat"><span class="v">{fmtNumber(data.stats.timesSlept)}</span><span class="k">{t("achievements.nightsSlept")}</span></div>
         </div>
       </section>
 
@@ -435,7 +435,6 @@
   .tabs {
     display: flex;
     gap: 4px;
-    border-bottom: 2px solid var(--border);
     margin-bottom: 18px;
   }
   .tabs button {
@@ -446,12 +445,15 @@
     font-size: 14px;
     padding: 8px 14px;
     cursor: pointer;
-    border-bottom: 2px solid transparent;
-    margin-bottom: -2px;
+    position: relative;
+    --pz-fill: var(--bg-input);
+    --pz-edge: var(--border);
+    --pz-edge-w: 2px;
   }
   .tabs button.active {
-    color: var(--text);
-    border-bottom-color: var(--accent);
+    color: var(--accent);
+    --pz-fill: color-mix(in srgb, var(--accent) 14%, var(--bg-input));
+    --pz-edge: var(--accent);
   }
 
   .block {

@@ -1,10 +1,10 @@
 <script lang="ts">
-  import fabric from "$lib/loaders/fabric.svg?raw";
-  import quilt from "$lib/loaders/quilt.svg?raw";
-  import forge from "$lib/loaders/forge.svg?raw";
-  import neoforge from "$lib/loaders/neoforge.svg?raw";
-  import vanilla from "$lib/loaders/vanilla.svg?raw";
-  import type { ModLoader } from "$lib/types";
+  import fabric from "#lib/loaders/fabric.svg?raw";
+  import quilt from "#lib/loaders/quilt.svg?raw";
+  import forge from "#lib/loaders/forge.svg?raw";
+  import neoforge from "#lib/loaders/neoforge.svg?raw";
+  import vanilla from "#lib/loaders/vanilla.svg?raw";
+  import type { ModLoader } from "#lib/types";
 
   interface Props {
     loader: ModLoader;

@@ -297,6 +297,43 @@ button {
 .btn:not(:disabled):hover {
   background-image: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1));
 }
+.btn.puzzle-piece {
+  --pz-fill: var(--face);
+  --pz-edge: var(--border);
+  --pz-edge-w: 2px;
+  background: none;
+  clip-path: none;
+  box-shadow: none;
+  filter: none;
+}
+.btn.primary.puzzle-piece {
+  --pz-edge: color-mix(in srgb, var(--accent) 55%, #000);
+}
+.btn:not(.sm):not(.big) {
+  min-height: 36px;
+}
+/* A text field drawn as a piece: the wrapper is the box, the input inside is bare. */
+[data-puzzle="field"] {
+  --pz-fill: var(--bg-input);
+  --pz-edge: var(--border);
+  --pz-edge-w: 2px;
+  min-height: 36px;
+}
+[data-puzzle="field"]:focus-within {
+  --pz-edge: var(--accent);
+}
+[data-puzzle="field"] input {
+  height: 36px;
+  padding-block: 0;
+  box-sizing: border-box;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.btn.puzzle-piece:not(:disabled):hover {
+  background-image: none;
+  --pz-fill: color-mix(in srgb, var(--face) 86%, #fff);
+}
 .btn:active {
   transform: scale(0.94);
 }
@@ -423,6 +460,127 @@ button {
   animation-iteration-count: 1 !important;
   transition-duration: 0.001ms !important;
   scroll-behavior: auto !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-window-hidden="true"] *,
+[data-window-hidden="true"] *::before,
+[data-window-hidden="true"] *::after {
+  animation-play-state: paused !important;
+}
+
+.puzzle-piece:not([data-puzzle="container"]) {
+  isolation: isolate;
+}
+.pz-auto {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+input.puzzle-piece,
+textarea.puzzle-piece,
+select.puzzle-piece {
+  position: relative;
+  z-index: 1;
+}
+.puzzle-shape.puzzle-shape-over {
+  inset: auto;
+  z-index: 0;
+}
+:where([data-puzzle]) {
+  position: relative;
+}
+.puzzle-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: -1;
+  pointer-events: none;
+}
+.puzzle-shape path {
+  shape-rendering: crispEdges;
+}
+.puzzle-shape .pz-edge {
+  fill: none;
+  stroke: var(--pz-edge, var(--border));
+  stroke-width: calc(2 * var(--pz-edge-w, 1px));
+}
+.puzzle-shape .pz-fill {
+  fill: var(--pz-fill, var(--bg-card));
+}
+.puzzle-shape .pz-light,
+.puzzle-shape .pz-dark {
+  fill: none;
+  stroke-width: var(--pz-bevel, 0px);
+}
+.puzzle-shape .pz-light {
+  stroke: var(--pz-light, transparent);
+  transform: translate(calc(var(--pz-bevel, 0px) / 2), calc(var(--pz-bevel, 0px) / 2));
+}
+.puzzle-shape .pz-dark {
+  stroke: var(--pz-dark, transparent);
+  transform: translate(calc(var(--pz-bevel, 0px) / -2), calc(var(--pz-bevel, 0px) / -2));
+}
+
+:where(.puzzle-piece:not([data-puzzle="container"]):hover) {
+  z-index: 2;
+}
+.puzzle-grid > .puzzle-piece:hover {
+  --pz-fill: var(--bg-hover);
+  --pz-edge: color-mix(in srgb, var(--accent) 70%, var(--border));
+}
+
+/* On/off switch: a puzzle-piece track with a pixel block that slides across. */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.switch .track {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 24px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  --pz-fill: var(--bg-input);
+  --pz-edge: var(--border);
+  --pz-edge-w: 2px;
+}
+.switch .thumb {
+  width: 14px;
+  height: 14px;
+  --p: 2px;
+  clip-path: var(--clip-pixel);
+  background: var(--text-muted);
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.18), inset -2px -2px 0 rgba(0, 0, 0, 0.3);
+  transition: transform 0.14s steps(4), background 0.12s;
+}
+.switch:hover .track {
+  --pz-edge: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+.switch input:checked + .track {
+  --pz-fill: color-mix(in srgb, var(--accent) 16%, var(--bg-input));
+  --pz-edge: var(--accent);
+}
+.switch input:checked + .track .thumb {
+  transform: translateX(20px);
+  background: var(--accent);
+}
+.switch input:focus-visible + .track {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 [data-readable-font="true"] {
@@ -495,63 +653,105 @@ button {
   --accent-soft: rgba(255, 140, 59, 0.16);
 }
 
-.anim-nebula,
-.anim-ember,
-.anim-tide {
-  background-size: 300% 300%;
+:where(.anim-nebula, .anim-ember, .anim-tide, .anim-beams, .anim-starfield) {
+  position: relative;
+  overflow: hidden;
+}
+.anim-nebula::before,
+.anim-ember::before,
+.anim-tide::before,
+.anim-beams::before,
+.anim-starfield::before,
+.anim-starfield::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.anim-nebula::before,
+.anim-ember::before,
+.anim-tide::before {
+  top: 0;
+  left: 0;
+  width: 300%;
+  height: 100%;
+  background-size: 100% 300%;
+  background-position: 0 50%;
   animation: bg-drift 18s ease-in-out infinite;
 }
-.anim-nebula {
+.anim-nebula::before {
   background-image: linear-gradient(130deg, #140b1e, #3a1d5c, #7b2f6b, #2a1830, #140b1e);
 }
-.anim-ember {
+.anim-ember::before {
   background-image: linear-gradient(130deg, #1a0e08, #4a1e0a, #a8451f, #3a1808, #1a0e08);
   animation-duration: 15s;
 }
-.anim-tide {
+.anim-tide::before {
   background-image: linear-gradient(130deg, #0a1420, #10395a, #1fb38f, #10233a, #0a1420);
   animation-duration: 21s;
 }
 @keyframes bg-drift {
-  0% {
-    background-position: 0% 50%;
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
+    transform: translate3d(-66.6667%, 0, 0);
   }
 }
 
 .anim-starfield {
   background-color: #080a12;
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 2px),
-    radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 2px);
-  background-size: 34px 34px, 52px 52px;
-  background-position: 0 0, 14px 9px;
-  animation: starfield-drift 26s linear infinite;
 }
-@keyframes starfield-drift {
+.anim-starfield::before,
+.anim-starfield::after {
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+.anim-starfield::before {
+  top: -340px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 2px);
+  background-size: 34px 34px;
+  animation: starfield-near 26s linear infinite;
+}
+.anim-starfield::after {
+  top: -520px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 2px);
+  background-size: 52px 52px;
+  background-position: 14px 9px;
+  animation: starfield-far 26s linear infinite;
+}
+@keyframes starfield-near {
   to {
-    background-position: 0 340px, 14px 529px;
+    transform: translate3d(0, 340px, 0);
+  }
+}
+@keyframes starfield-far {
+  to {
+    transform: translate3d(0, 520px, 0);
   }
 }
 
 .anim-beams {
   background-color: #0a0f18;
+}
+.anim-beams::before {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: -278px;
   background-image: repeating-linear-gradient(
     60deg,
     rgba(130, 180, 255, 0.07) 0 3px,
     transparent 3px 24px
   );
-  background-size: 200% 200%;
-  animation: beams-slide 14s linear infinite;
+  animation: beams-slide 3.3s linear infinite;
 }
 @keyframes beams-slide {
   to {
-    background-position: 100% 0;
+    transform: translate3d(-277.128px, 0, 0);
   }
 }
 

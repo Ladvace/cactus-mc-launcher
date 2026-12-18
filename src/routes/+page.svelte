@@ -1,24 +1,24 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import { launchStore } from "$lib/stores/launch.svelte";
-  import { ui } from "$lib/stores/ui.svelte";
-  import { instanceLayout } from "$lib/stores/instanceLayout.svelte";
-  import HomeGrid, { type Entry } from "$lib/components/HomeGrid.svelte";
-  import GroupContextMenu from "$lib/components/GroupContextMenu.svelte";
-  import InstanceCardSkeleton from "$lib/components/InstanceCardSkeleton.svelte";
-  import NewsSection from "$lib/components/NewsSection.svelte";
-  import Icon from "$lib/components/Icon.svelte";
-  import ContextMenu, { type MenuItem } from "$lib/components/ContextMenu.svelte";
-  import Modal from "$lib/components/Modal.svelte";
-  import LauncherImport from "$lib/components/LauncherImport.svelte";
-  import Select from "$lib/components/Select.svelte";
-  import { api } from "$lib/api";
-  import { boardApi } from "$lib/boardApi";
-  import { toast } from "$lib/stores/toast.svelte";
-  import { MOD_LOADERS, type Instance, type ModLoader } from "$lib/types";
-  import { CMD_K } from "$lib/platform";
-  import { t } from "$lib/i18n";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import { launchStore } from "#lib/stores/launch.svelte";
+  import { ui } from "#lib/stores/ui.svelte";
+  import { instanceLayout } from "#lib/stores/instanceLayout.svelte";
+  import HomeGrid, { type Entry } from "#lib/components/HomeGrid.svelte";
+  import GroupContextMenu from "#lib/components/GroupContextMenu.svelte";
+  import InstanceCardSkeleton from "#lib/components/InstanceCardSkeleton.svelte";
+  import NewsSection from "#lib/components/NewsSection.svelte";
+  import Icon from "#lib/components/Icon.svelte";
+  import ContextMenu, { type MenuItem } from "#lib/components/ContextMenu.svelte";
+  import Modal from "#lib/components/Modal.svelte";
+  import LauncherImport from "#lib/components/LauncherImport.svelte";
+  import Select from "#lib/components/Select.svelte";
+  import { api } from "#lib/api";
+  import { boardApi } from "#lib/boardApi";
+  import { toast } from "#lib/stores/toast.svelte";
+  import { MOD_LOADERS, type Instance, type ModLoader } from "#lib/types";
+  import { CMD_K } from "#lib/platform";
+  import { t } from "#lib/i18n";
 
   let query = $state("");
   let loaderFilter = $state<ModLoader | "all">("all");
@@ -157,7 +157,7 @@
       <p>{t("home.subtitle")}</p>
     </div>
     <div class="hero-actions">
-      <button class="cmdk" title={t("home.commandPalette")} onclick={() => ui.toggleCommandPalette()}>
+      <button data-puzzle="field" class="cmdk" title={t("home.commandPalette")} onclick={() => ui.toggleCommandPalette()}>
         <Icon name="search" size={14} />
         <span class="cmdk-label">{t("home.search")}</span>
         <kbd>{CMD_K}</kbd>
@@ -175,7 +175,7 @@
 
   {#if instancesStore.instances.length > 0}
     <div class="toolbar">
-      <div class="search">
+      <div data-puzzle="field" class="search">
         <Icon name="search" size={16} />
         <input
           class="search-input"
@@ -292,16 +292,16 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 7px 10px;
+    padding: 0 10px;
     min-width: 190px;
-    background: var(--bg-input);
-    border: 2px solid var(--border);
+    background: transparent;
+    border: 0;
     color: var(--text-muted);
     cursor: pointer;
     transition: border-color 0.12s, color 0.12s;
   }
   .cmdk:hover {
-    border-color: var(--accent);
+    --pz-edge: var(--accent);
     color: var(--text);
   }
   .cmdk-label {

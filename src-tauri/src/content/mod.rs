@@ -271,7 +271,14 @@ fn file_sha1(path: &std::path::Path) -> Option<String> {
     use sha1::{Digest, Sha1};
     let mut file = std::fs::File::open(path).ok()?;
     let mut hasher = Sha1::new();
-    std::io::copy(&mut file, &mut hasher).ok()?;
+    let mut buffer = [0u8; 64 * 1024];
+    loop {
+        let read = std::io::Read::read(&mut file, &mut buffer).ok()?;
+        if read == 0 {
+            break;
+        }
+        hasher.update(&buffer[..read]);
+    }
     Some(hex::encode(hasher.finalize()))
 }
 
@@ -1018,7 +1025,7 @@ pub(crate) fn extract_overrides(
     let mut total: u64 = 0;
     for index in 0..zip.len() {
         let mut entry = zip.by_index(index)?;
-        let name = entry.name().to_string();
+        let name = entry.name()?.to_string();
         let Some(rel) = name
             .strip_prefix("overrides/")
             .or_else(|| name.strip_prefix("client-overrides/"))

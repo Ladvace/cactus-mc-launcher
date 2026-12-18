@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  import type { Instance } from "$lib/types";
+  import type { Instance } from "#lib/types";
   export type Entry =
     | { kind: "instance"; id: string; instance: Instance }
     | { kind: "folder"; id: string; name: string; instances: Instance[] };
@@ -10,12 +10,12 @@
   import { quintOut } from "svelte/easing";
   import InstanceCard from "./InstanceCard.svelte";
   import InstanceIcon from "./InstanceIcon.svelte";
-  import { instanceLayout } from "$lib/stores/instanceLayout.svelte";
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import { groupCovers } from "$lib/stores/groupCovers.svelte";
-  import { ui } from "$lib/stores/ui.svelte";
-  import { toast, showError } from "$lib/stores/toast.svelte";
-  import { t } from "$lib/i18n";
+  import { instanceLayout } from "#lib/stores/instanceLayout.svelte";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import { groupCovers } from "#lib/stores/groupCovers.svelte";
+  import { ui } from "#lib/stores/ui.svelte";
+  import { toast, showError } from "#lib/stores/toast.svelte";
+  import { t } from "#lib/i18n";
 
   interface Props {
     entries: Entry[];
@@ -24,7 +24,7 @@
   }
   let { entries, arranging = false, onOpenFolder }: Props = $props();
 
-  const GAP = 16;
+  const GAP = 8;
   const PITCH = 168 + GAP;
   const MAX_H = 4;
   const DRAG_THRESHOLD = 6;
@@ -293,7 +293,7 @@
 <svelte:window onpointermove={onPointerMove} onpointerup={onPointerUp} />
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="grid" class:arranging bind:clientWidth={gridWidth} onclickcapture={onGridClickCapture}>
+<div class="grid puzzle-grid" class:arranging bind:clientWidth={gridWidth} onclickcapture={onGridClickCapture}>
   {#each ordered as entry (entry.id)}
     {@const cell = cellOf(entry.id)}
     <!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -303,6 +303,9 @@
       class:droptarget={dropTarget === entry.id}
       class:resizing={resizing?.id === entry.id}
       data-entry-id={entry.id}
+      data-puzzle
+      data-puzzle-clip
+      data-puzzle-key={entry.id}
       style="grid-column: span {cell.w}; grid-row: span {cell.h};"
       onpointerdown={(event) => onTilePointerDown(event, entry)}
       animate:flip={{ duration: 260, easing: quintOut }}
@@ -360,7 +363,7 @@
     grid-template-columns: repeat(auto-fill, 168px);
     grid-auto-rows: 168px;
     grid-auto-flow: row dense;
-    gap: 16px;
+    gap: 8px;
     justify-content: start;
   }
   .tile {
@@ -369,6 +372,34 @@
     cursor: grab;
     touch-action: none;
     transition: transform 0.12s;
+    --pz-fill: var(--bg-card);
+    --pz-edge: var(--border);
+    --pz-room: 16px;
+    --pz-edge-w: 2px;
+    --pz-bevel: 2px;
+    --pz-light: rgba(255, 255, 255, 0.04);
+    --pz-dark: rgba(0, 0, 0, 0.28);
+  }
+  .tile:has(.folder) {
+    --pz-room: 10px;
+  }
+  .tile:hover {
+    --pz-fill: var(--bg-hover);
+  }
+  .tile :global(.card),
+  .tile :global(.card:hover),
+  .tile .folder,
+  .tile .folder:hover {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    transform: none;
+  }
+  .grid.arranging .tile :global(.pz-edge) {
+    stroke-dasharray: 6 4;
+  }
+  .tile.droptarget {
+    --pz-edge: var(--accent);
   }
   .grid.arranging .tile {
     animation: jiggle 0.62s ease-in-out infinite;
@@ -385,13 +416,11 @@
     animation: none !important;
   }
   .grid.arranging .tile:hover {
-    transform: translateY(-2px);
     z-index: 2;
   }
   .grid.arranging .tile :global(.card),
   .grid.arranging .folder {
     pointer-events: none;
-    border-style: dashed;
     transition: border-color 0.12s, transform 0.12s;
   }
   .tile.dragging {
@@ -400,17 +429,14 @@
   .tile.dragging :global(.card),
   .tile.dragging .folder {
     filter: grayscale(0.4);
-    border-style: solid;
-    outline: 2px dashed var(--accent);
-    outline-offset: -2px;
+  }
+  .tile.dragging {
+    --pz-edge: var(--accent);
   }
   .tile.droptarget :global(.card),
   .tile.droptarget .folder {
-    outline: 2px solid var(--accent);
-    outline-offset: -2px;
     transform: scale(1.04);
-    box-shadow: 0 0 0 5px var(--accent-soft);
-    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   @keyframes jiggle {
     0%,

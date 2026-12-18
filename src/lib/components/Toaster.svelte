@@ -1,7 +1,7 @@
 <script lang="ts">
   import Icon from "./Icon.svelte";
-  import { toast } from "$lib/stores/toast.svelte";
-  import { t } from "$lib/i18n";
+  import { toast } from "#lib/stores/toast.svelte";
+  import { t } from "#lib/i18n";
 
   // Newest first — index 0 is the front card (bottom of the stack).
   const list = $derived([...toast.toasts].reverse());
@@ -77,7 +77,7 @@
   }}
 >
   {#each list as notification, i (notification.id)}
-    <div
+    <div data-puzzle
       class="toast {notification.kind}"
       class:expanded
       class:front={i === 0}

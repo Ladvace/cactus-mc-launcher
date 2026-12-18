@@ -1,10 +1,10 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
-  import { ui } from "$lib/stores/ui.svelte";
-  import { instancesStore } from "$lib/stores/instances.svelte";
-  import { updater } from "$lib/stores/updater.svelte";
-  import type { Instance } from "$lib/types";
-  import { t } from "$lib/i18n";
+  import { ui } from "#lib/stores/ui.svelte";
+  import { instancesStore } from "#lib/stores/instances.svelte";
+  import { updater } from "#lib/stores/updater.svelte";
+  import type { Instance } from "#lib/types";
+  import { t } from "#lib/i18n";
   import Icon from "./Icon.svelte";
   import InstanceIcon from "./InstanceIcon.svelte";
 
@@ -95,7 +95,7 @@
 
 {#if open}
   <div class="overlay" role="button" tabindex="-1" onclick={() => ui.closeCommandPalette()} onkeydown={() => {}}>
-    <div class="palette" role="dialog" aria-modal="true" tabindex="-1" onclick={(e) => e.stopPropagation()} onkeydown={() => {}}>
+    <div data-puzzle="container" class="palette" role="dialog" aria-modal="true" tabindex="-1" onclick={(e) => e.stopPropagation()} onkeydown={() => {}}>
       <div class="search">
         <Icon name="search" size={16} />
         <input

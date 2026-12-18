@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { api } from "$lib/api";
-  import { toast } from "$lib/stores/toast.svelte";
-  import { skinCache } from "$lib/stores/skins.svelte";
-  import { t } from "$lib/i18n";
-  import type { AccountInfo } from "$lib/types";
+  import { api } from "#lib/api";
+  import { toast } from "#lib/stores/toast.svelte";
+  import { skinCache } from "#lib/stores/skins.svelte";
+  import { t } from "#lib/i18n";
+  import type { AccountInfo } from "#lib/types";
   import Icon from "./Icon.svelte";
   import Select from "./Select.svelte";
   import SkinViewer from "./SkinViewer.svelte";
@@ -231,7 +231,7 @@
       <p class="cape-note error">{capesError}</p>
     {:else if capes.length}
       <div class="cape-row">
-        <button
+        <button data-puzzle
           class="cape-btn"
           class:on={!capes.some((cape) => cape.active)}
           title={t("account.capeNone")}
@@ -241,7 +241,7 @@
           <span class="cape-name">{t("account.capeNone")}</span>
         </button>
         {#each capes as cape (cape.id)}
-          <button class="cape-btn" class:on={cape.active} title={cape.alias} onclick={() => chooseCape(cape.id)}>
+          <button data-puzzle class="cape-btn" class:on={cape.active} title={cape.alias} onclick={() => chooseCape(cape.id)}>
             {#if capeThumbs[cape.id]}
               <img class="cape-thumb" src={capeThumbs[cape.id]} alt={cape.alias} />
             {:else}

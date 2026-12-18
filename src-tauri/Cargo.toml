@@ -31,25 +31,25 @@ serde_json = "1"
 thiserror = "2"
 uuid = { version = "1", features = ["v4", "serde"] }
 chrono = { version = "0.4", features = ["serde"] }
-reqwest = { version = "0.12", features = ["json", "rustls-tls", "stream", "multipart"], default-features = false }
+reqwest = { version = "0.13", features = ["json", "rustls", "stream", "multipart", "query", "form"], default-features = false }
 tokio = { version = "1", features = ["full"] }
 futures = "0.3"
-zip = "2"
-sha1 = "0.10"
-sha2 = "0.10"
-rsa = { version = "0.9", features = ["sha2"] }
+zip = "9"
+sha1 = "0.11"
+sha2 = "0.11"
+rsa = { version = "0.10", features = ["pkcs1v15"] }
 hex = "0.4"
-md-5 = "0.10"
-base64 = "0.22"
+md-5 = "0.11"
+base64 = "0.23"
 ngrok = "0.19.0"
 tauri-plugin-dialog = "2.7.1"
-sysinfo = { version = "0.33", default-features = false, features = ["system"] }
-rustls = { version = "0.23", default-features = false, features = ["ring"] }
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs"] }
 tauri-plugin-updater = "2.10.1"
 tauri-plugin-process = "2.3.1"
 fastnbt = "2.6.2"
-rusqlite = { version = "0.32", features = ["bundled"] }
-icns = "0.4"
+rusqlite = { version = "0.44", features = ["bundled"] }
+icns = "0.5"
 
 # Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
 [profile.release]
